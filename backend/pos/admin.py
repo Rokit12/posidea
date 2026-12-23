@@ -15,7 +15,7 @@ from django.utils.html import format_html_join
 from .models import (RIGHTS, Business, CashMove, Category, Order, OrderItem, Payment, Product, Role, Room, Shift, Staff,
                      Stay, StockMove)
 
-admin.site.site_header = "Hotel and butchery admin"
+admin.site.site_header = "Restaurant and pub admin"
 admin.site.site_title = "POS admin"
 admin.site.index_title = "Manage the business"
 admin.site.site_url = settings.TILL_URL

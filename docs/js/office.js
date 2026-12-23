@@ -57,7 +57,7 @@ export async function productsView() {
     });
   }
   function addCategory() {
-    const name = input({ required: true, maxLength: 60 }), dept = select([["restaurant", "Restaurant"], ["butchery", "Butchery"]]);
+    const name = input({ required: true, maxLength: 60 }), dept = select([["restaurant", "Restaurant"], ["pub", "Pub"], ["butchery", "Butchery"]]);
     formDialog("Add category", [field("Name", name), field("Department", dept)], "Add category", async () => { await api("categories/", { name: name.value, department: dept.value }); toast("Category added"); go("products"); });
   }
   function editRoom(r) {

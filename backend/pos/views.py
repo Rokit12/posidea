@@ -59,7 +59,7 @@ def session_data(user):
         "rights": [code for code, _ in RIGHTS if s.has(user, code)],
         "shift": shift_data(sh) if sh else None,
         "today": timezone.localdate(),
-        "business": {k: getattr(b, k) for k in ("name", "address", "phone", "currency", "timezone", "tax_name",
+        "business": {k: getattr(b, k) for k in ("name", "address", "phone", "till_number", "currency", "timezone", "tax_name",
                                                "tax_rate", "rooms_taxable", "receipt_footer")},
     }
 
@@ -109,7 +109,7 @@ def stay_data(st, full=False):
 @authentication_classes([])
 @permission_classes([AllowAny])
 def health(request):
-    return Response({"ok": True, "app": "hotel-butchery-pos", "name": Business.load().name})
+    return Response({"ok": True, "app": "restaurant-pub-pos", "name": Business.load().name})
 
 
 class LoginThrottle(ScopedRateThrottle):

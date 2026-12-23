@@ -12,8 +12,8 @@ export async function refreshMe() { state.me = await api("me/"); setBusiness(sta
 export const go = (name) => { location.hash === "#" + name ? draw() : (location.hash = name); };
 
 const PAGES = [
-  ["sell", "Sell", sellView, ["sell_restaurant", "sell_butchery", "take_payment"]],
-  ["bills", "Bills", billsView, ["sell_restaurant", "sell_butchery", "take_payment", "view_all_sales"]],
+  ["sell", "Sell", sellView, ["sell_restaurant", "sell_pub", "sell_butchery", "take_payment"]],
+  ["bills", "Bills", billsView, ["sell_restaurant", "sell_pub", "sell_butchery", "take_payment", "view_all_sales"]],
   ["rooms", "Rooms", roomsView, ["manage_rooms"]],
   ["stock", "Stock", stockView, ["manage_stock"]],
   ["products", "Products", productsView, ["manage_products"]],

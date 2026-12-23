@@ -47,15 +47,15 @@ main > h2, .columns + h2, .scroll + h2, .empty + h2 { margin: 28px 0 10px; } .sc
 /* Sell */
 .shell > main.page-sell { display: grid; grid-template-columns: minmax(0, 1fr) 372px; padding: 0; overflow: hidden; }
 .shelf { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
-.bar { display: flex; gap: 12px; align-items: center; padding: 14px 16px 10px; } .bar input { flex: 1; min-width: 0; } .bar .choices button { min-width: 116px; }
-.bar .choices button:nth-child(2)[aria-pressed=true] { background: var(--beef); }
+.bar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 14px 16px 10px; } .bar input { flex: 1; min-width: 180px; } .bar .choices button { min-width: 100px; }
+.bar .choices button[data-value=butchery][aria-pressed=true] { background: var(--beef); } .bar .choices button[data-value=pub][aria-pressed=true] { background: #7d5a0c; }
 .cats { display: flex; gap: 4px; padding: 0 16px; overflow-x: auto; flex: none; } .cats button { flex: none; border: 0; border-bottom: 4px solid transparent; border-radius: 0; background: none; padding: 0 10px; font-weight: 500; } .cats button[aria-pressed=true] { border-color: var(--ink); font-weight: 700; } .cats :focus-visible { outline-offset: -3px; }
 /* The products are a tiled butcher's wall: white glaze, thin grout, no gaps. */
 .wall { flex: 1; overflow: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); grid-auto-rows: 122px; align-content: start; border-top: 1px solid var(--grout); background: var(--room); }
 .wall .empty { grid-column: 1/-1; padding: 24px 16px; }
 .tile { display: grid; grid-template-rows: 1fr auto auto; text-align: left; padding: 12px; border: 0; border-radius: 0; background: var(--tile); border-right: 1px solid var(--grout); border-bottom: 1px solid var(--grout); font-weight: 500; }
 .tile:hover { background: #f3f8f6; } .tile:active { background: var(--green); color: #fff; } .tile.butchery:active { background: var(--beef); } .tile:focus-visible { outline-offset: -4px; }
-.tile .name { font-weight: 650; line-height: 1.2; } .tile .price { font-size: 1.15rem; font-weight: 750; font-stretch: 88%; color: var(--green); } .tile.butchery .price { color: var(--beef); } .tile:active * { color: #fff; } .tile .left { font-size: .82rem; color: var(--soft); } .tile .left.low { color: var(--beef); }
+.tile .name { font-weight: 650; line-height: 1.2; } .tile .price { font-size: 1.15rem; font-weight: 750; font-stretch: 88%; color: var(--green); } .tile.butchery .price { color: var(--beef); } .tile.pub .price { color: #7d5a0c; } .tile.pub:active { background: #7d5a0c; } .tile:active * { color: #fff; } .tile .left { font-size: .82rem; color: var(--soft); } .tile .left.low { color: var(--beef); }
 .docket { display: flex; flex-direction: column; min-height: 0; padding: 14px 14px 0; background: #d6e1dd; }
 .paper { flex: 1; min-height: 0; display: flex; flex-direction: column; background: #fff; padding: 14px 16px 18px; --z: 7px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--z)), 95% 100%, 90% calc(100% - var(--z)), 85% 100%, 80% calc(100% - var(--z)), 75% 100%, 70% calc(100% - var(--z)), 65% 100%, 60% calc(100% - var(--z)), 55% 100%, 50% calc(100% - var(--z)), 45% 100%, 40% calc(100% - var(--z)), 35% 100%, 30% calc(100% - var(--z)), 25% 100%, 20% calc(100% - var(--z)), 15% 100%, 10% calc(100% - var(--z)), 5% 100%, 0 calc(100% - var(--z))); }
 .paper header { display: flex; align-items: center; min-height: 44px; } .paper header h2 { margin-right: auto; } .paper :focus-visible { outline-offset: -2px; }
@@ -107,6 +107,6 @@ dialog > header { display: flex; align-items: center; gap: 12px; padding: 14px 2
 }
 @media print {
   @page { margin: 4mm; } html { background: #fff; color: #000; } #app, #toasts, dialog { display: none !important; } #print { display: block; }
-  .receipt { width: 72mm; max-width: 100%; font-size: 12px; } .receipt h1 { font-size: 17px; text-align: center; } .receipt > p { text-align: center; } .receipt .sub { text-align: left; } .receipt .r { display: flex; justify-content: space-between; gap: 8px; } .receipt .big { font-size: 17px; font-weight: 800; } .receipt hr { border: 0; border-top: 1px dashed #000; } .receipt .foot, .receipt .stamp { margin-top: 10px; font-weight: 600; }
+  .receipt { width: 72mm; max-width: 100%; font-size: 12px; } .receipt h1 { font-size: 17px; text-align: center; } .receipt > p { text-align: center; } .receipt .sub { text-align: left; } .receipt .r { display: flex; justify-content: space-between; gap: 8px; } .receipt .big { font-size: 17px; font-weight: 800; } .receipt hr { border: 0; border-top: 1px dashed #000; } .receipt .till-number { margin-top: 8px; font-size: 14px; } .receipt .foot, .receipt .stamp { margin-top: 10px; font-weight: 600; }
 }
 @media (prefers-reduced-motion: no-preference) { dialog[open] { animation: rise .14s ease-out; } @keyframes rise { from { transform: translateY(10px); } } }

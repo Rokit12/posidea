@@ -32,7 +32,7 @@ export const when = (iso) => new Date(iso).toLocaleString("en-GB", { day: "numer
 export const dateText = (d) => new Date(d + "T12:00:00Z").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
 export const addDays = (d, n) => new Date(Date.parse(d + "T12:00:00Z") + n * 864e5).toISOString().slice(0, 10);
 export const METHODS = { cash: "Cash", card: "Card", mobile: "Mobile money" };
-export const DEPARTMENTS = { restaurant: "Restaurant", butchery: "Butchery", rooms: "Rooms" };
+export const DEPARTMENTS = { restaurant: "Restaurant", pub: "Pub", butchery: "Butchery", rooms: "Rooms" };
 
 export function toast(message, bad) {
   const t = h("div.toast", { class: bad ? "bad" : "" }, message);
@@ -102,7 +102,7 @@ export function keypad(target) {
 }
 
 export function choices(options, value, onpick, label) {
-  const buttons = options.map(([v, t]) => h("button", { type: "button", "aria-pressed": String(v === value), onclick: () => {
+  const buttons = options.map(([v, t]) => h("button", { type: "button", "data-value": v, "aria-pressed": String(v === value), onclick: () => {
     buttons.forEach((b, i) => b.setAttribute("aria-pressed", String(options[i][0] === v)));
     onpick(v);
   } }, t));
@@ -134,6 +134,7 @@ export function receipt(o, b) {
     o.payments.map((p) => [row(METHODS[p.method] + (p.reference ? ` ${p.reference}` : ""), cash(p.tendered || p.amount)),
       p.tendered && cents(p.tendered) > cents(p.amount) && row("Change", money(cents(p.tendered) - cents(p.amount)))]),
     o.status === "open" && h("p.stamp", {}, "Not yet paid"), o.status === "room" && h("p.stamp", {}, "Charged to room"), o.status === "void" && h("p.stamp", {}, "Void"),
+    b.till_number && h("p.till-number", {}, "Till number ", h("strong", {}, b.till_number)),
     b.receipt_footer && h("p.foot", {}, b.receipt_footer));
 }
 

@@ -41,6 +41,7 @@ export function payDialog(title, due, send, { rooms, label = "Take payment" } = 
   const list = h("ul.parts");
   const error = h("p.error", { role: "alert", hidden: true });
   const quick = h("div.quick");
+  const tillNumber = state.me.business.till_number && h("p", {}, "Customer pays to till number ", h("strong", {}, state.me.business.till_number));
   const refField = field("Reference or code (optional)", ref);
   const go = h("button.primary", { type: "submit" });
   const typed = () => (pay.value.trim() === "" ? left() : cents(pay.value));
@@ -49,6 +50,7 @@ export function payDialog(title, due, send, { rooms, label = "Take payment" } = 
     info.textContent = Number.isNaN(v) ? "Enter a number" : over > 0 ? (method === "cash" ? `Change ${money(over)}` : "More than the amount due") : over < 0 ? `${money(-over)} will still be due` : "Exact amount";
     go.textContent = over < 0 ? `Add ${money(v)}, then the rest` : label;
     refField.hidden = method === "cash";
+    if (tillNumber) tillNumber.hidden = method !== "mobile";
     pay.placeholder = plain(left());
     const steps = [...new Set([5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000].map((n) => Math.ceil(left() / (n * 100)) * n * 100))].filter((n) => n > left()).slice(0, 4);
     quick.replaceChildren(...(method === "cash" ? steps.map((n) => h("button", { type: "button", onclick: () => { pay.value = plain(n); paint(); } }, money(n))) : []));
@@ -75,7 +77,7 @@ export function payDialog(title, due, send, { rooms, label = "Take payment" } = 
   },
   h("p.due", {}, "Due ", h("strong", {}, money(due))), list,
   choices(Object.entries(METHODS), method, (m) => { method = m; pay.value = ""; paint(); }, "Payment method"),
-  pay, quick, keypad(pay), info, refField, error, go, rooms);
+  tillNumber, pay, quick, keypad(pay), info, refField, error, go, rooms);
   const d = dialog(title, form);
   paint(); pay.focus();
   return d;
@@ -90,7 +92,10 @@ function doneDialog(o, change) {
 
 export async function sellView() {
   await loadCatalog();
-  const depts = ["restaurant", "butchery"].filter((d) => can("sell_" + d));
+  // A department with nothing on sale is left out, unless that would leave none.
+  const allowed = ["restaurant", "pub", "butchery"].filter((d) => can("sell_" + d));
+  const stocked = new Set(state.catalog.products.filter((p) => p.active).map((p) => state.catalog.categories.find((c) => c.id === p.category).department));
+  const depts = allowed.some((d) => stocked.has(d)) ? allowed.filter((d) => stocked.has(d)) : allowed;
   if (!depts.includes(department)) department = depts[0] || null;
   const wall = h("div.wall"), cats = h("div.cats"), docket = h("aside.docket", { "aria-label": "Current bill" }), peek = h("button.peek", { type: "button", onclick: () => { docket.classList.add("up"); } });
   const find = input({ type: "search", placeholder: "Search or scan a barcode", "aria-label": "Search products", value: search });

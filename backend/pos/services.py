@@ -224,7 +224,7 @@ def save_order(user, data, order_id=None):
     action = data.get("action", "hold")
     if action not in ("hold", "pay", "room"):
         fail("Unknown action.")
-    if not (has(user, "sell_restaurant") or has(user, "sell_butchery") or has(user, "take_payment")):
+    if not any(has(user, r) for r in ("sell_restaurant", "sell_pub", "sell_butchery", "take_payment")):
         raise PermissionDenied("You do not have the right to sell.")
 
     if order_id is None:

@@ -1,6 +1,6 @@
-# Hotel and butchery POS
+# Restaurant and pub POS
 
-A till for a business that runs a restaurant, a butchery and guest rooms.
+A till for a restaurant and pub, with a butchery counter and guest rooms. A department with nothing on sale does not show on the till.
 
 | Folder | What it is | Where it runs |
 |---|---|---|
@@ -97,7 +97,7 @@ Turn on **Force HTTPS** and press **Reload**. `https://yourname.pythonanywhere.c
 
 ## Before you open for business
 
-In the admin site, open **Business settings** and set the name, currency, time zone and tax. Prices include tax. Untick "Taxed" on products that are exempt.
+In the admin site, open **Business settings** and set the name, till number, currency, time zone and tax. Prices include tax. Untick "Taxed" on products that are exempt.
 
 Then make one account per person, so that each sale carries the right name.
 
@@ -110,20 +110,21 @@ In the admin site:
 
 Changes apply immediately to what the server allows. Staff see changed buttons after they reload the till.
 
-| Right | Manager | Cashier | Waiter | Butcher | Receptionist | Storekeeper |
-|---|---|---|---|---|---|---|
-| Sell from the restaurant menu | yes | yes | yes | | | |
-| Sell from the butchery | yes | yes | | yes | | |
-| Take payments and open a cash shift | yes | yes | | yes | yes | |
-| Give discounts | yes | | | | | |
-| Void sales, remove items from saved bills | yes | | | | | |
-| See sales made by other staff | yes | | | | | |
-| Manage rooms, bookings and guests | yes | | | | yes | |
-| Receive, count and write off stock | yes | | | | | yes |
-| Add products and change prices | yes | | | | | |
-| See reports and all cash shifts | yes | | | | | |
-| Change business settings | yes | | | | | |
-| Manage staff accounts and roles | yes | | | | | |
+| Right | Manager | Cashier | Waiter | Bartender | Butcher | Receptionist | Storekeeper |
+|---|---|---|---|---|---|---|---|
+| Sell from the restaurant menu | yes | yes | yes |  |  |  |  |
+| Sell from the pub | yes | yes | yes | yes |  |  |  |
+| Sell from the butchery | yes | yes |  |  | yes |  |  |
+| Take payments and open a cash shift | yes | yes |  | yes | yes | yes |  |
+| Give discounts | yes |  |  |  |  |  |  |
+| Void sales, remove items from saved bills | yes |  |  |  |  |  |  |
+| See sales made by other staff | yes |  |  |  |  |  |  |
+| Manage rooms, bookings and guests | yes |  |  |  |  | yes |  |
+| Receive, count and write off stock | yes |  |  |  |  |  | yes |
+| Add products and change prices | yes |  |  |  |  |  |  |
+| See reports and all cash shifts | yes |  |  |  |  |  |  |
+| Change business settings | yes |  |  |  |  |  |  |
+| Manage staff accounts and roles | yes |  |  |  |  |  |  |
 
 A person needs *Can sign in to this admin site* ticked to open the admin at all. Managers cannot give out a right they do not hold, and cannot change the owner's account. The server checks every right, so hiding a button is never the only protection.
 

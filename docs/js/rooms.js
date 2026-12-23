@@ -41,7 +41,8 @@ export async function roomsView() {
     const row = (a, z) => h("div", {}, h("span", {}, a), h("span", {}, z));
     const sheet = h("div.receipt", {}, h("h1", {}, state.me.business.name), h("p", {}, `${s.guest}, room ${s.room_number}`), h("p", {}, `${dateText(s.arrive)} to ${dateText(s.depart)}`), h("hr"),
       h("div.r", {}, h("span", {}, nights(b.nights)), h("span", {}, cash(b.room))), s.orders.map((o) => h("div.r", {}, h("span", {}, `Bill ${o.id}`), h("span", {}, cash(o.total)))),
-      h("div.r", {}, h("span", {}, "Paid"), h("span", {}, "-" + cash(b.paid))), h("div.r.big", {}, h("span", {}, "Balance"), h("span", {}, cash(b.balance))));
+      h("div.r", {}, h("span", {}, "Paid"), h("span", {}, "-" + cash(b.paid))), h("div.r.big", {}, h("span", {}, "Balance"), h("span", {}, cash(b.balance))),
+      state.me.business.till_number && h("p.till-number", {}, "Till number ", h("strong", {}, state.me.business.till_number)));
     const pay = async () => {
       if (!(await needShift())) return;
       d.close();

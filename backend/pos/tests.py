@@ -19,7 +19,7 @@ class Base(TestCase):
     def setUpTestData(cls):
         call_command("setup_pos", "--demo", verbosity=0, stdout=open("/dev/null", "w"))
         cls.owner = User.objects.create_superuser("owner", password=PW)
-        for role in ("Manager", "Cashier", "Waiter", "Butcher", "Receptionist", "Storekeeper"):
+        for role in ("Manager", "Cashier", "Waiter", "Bartender", "Butcher", "Receptionist", "Storekeeper"):
             u = User.objects.create_user(role.lower(), password=PW, is_staff=role == "Manager")
             u.groups.add(Group.objects.get(name=role))
         cls.beef = Product.objects.get(name="Beef boneless")   # 12.90 a kilo, 28 kg, untaxed
@@ -143,6 +143,14 @@ class SaleTests(Base):
         self.post(w, "/api/orders/", self.bill((self.soda, 1), action="pay", payments=self.cash("2.50")), 403)
         self.post(self.api("butcher"), "/api/orders/", self.bill((self.soda, 1)), 403)
         self.post(self.api("storekeeper"), "/api/orders/", self.bill((self.soda, 1)), 403)
+
+    def test_pub_has_its_own_right_and_till_number_reaches_the_till(self):
+        lager = Product.objects.get(name="Lager, 500 ml bottle")
+        b = self.cashier("bartender")
+        self.assertEqual(self.post(b, "/api/orders/", self.bill((lager, 2), action="pay", payments=self.cash("7.00")))["status"], "paid")
+        self.post(b, "/api/orders/", self.bill((self.burger, 1)), 403)
+        self.post(self.api("butcher"), "/api/orders/", self.bill((lager, 1)), 403)
+        self.assertEqual(b.get("/api/me/").data["business"]["till_number"], "3305783")
 
     def test_waiter_opens_cashier_settles(self):
         w, c = self.api("waiter"), self.cashier()

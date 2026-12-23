@@ -13,6 +13,7 @@ ZERO = Decimal("0")
 # Every right that can be given to a role or a person in the admin.
 RIGHTS = [
     ("sell_restaurant", "Sell from the restaurant menu"),
+    ("sell_pub", "Sell from the pub"),
     ("sell_butchery", "Sell from the butchery"),
     ("take_payment", "Take payments and open a cash shift"),
     ("give_discount", "Give discounts"),
@@ -38,6 +39,7 @@ def quantity(**kw):
 
 class Department(models.TextChoices):
     RESTAURANT = "restaurant", "Restaurant"
+    PUB = "pub", "Pub"
     BUTCHERY = "butchery", "Butchery"
     ROOMS = "rooms", "Rooms"
 
@@ -48,9 +50,11 @@ def valid_timezone(value):
 
 
 class Business(models.Model):
-    name = models.CharField(max_length=80, default="Hotel & Butchery")
+    name = models.CharField(max_length=80, default="Restaurant & Pub")
     address = models.CharField(max_length=160, blank=True)
     phone = models.CharField(max_length=40, blank=True)
+    till_number = models.CharField(max_length=20, blank=True, default="3305783",
+                                   help_text="Mobile money till number, printed on receipts. Leave empty to hide it.")
     currency = models.CharField(max_length=6, default="$", help_text="Shown before prices, such as $ or KSh")
     timezone = models.CharField("time zone", max_length=60, default="America/Detroit", validators=[valid_timezone],
                                 help_text="Such as America/Detroit or Africa/Nairobi. Decides when each day starts in reports.")
@@ -97,7 +101,7 @@ class Role(Group):
 
 class Category(models.Model):
     name = models.CharField(max_length=60)
-    department = models.CharField(max_length=12, choices=Department.choices[:2])
+    department = models.CharField(max_length=12, choices=Department.choices[:3])
     position = models.PositiveSmallIntegerField(default=0)
 
     class Meta:

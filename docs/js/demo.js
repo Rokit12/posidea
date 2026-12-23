@@ -2,10 +2,10 @@
 // It follows the same rules and gives the same answers. Data stays in this browser.
 import { addDays, cents, lineCents, plain, qty as showQty } from "./ui.js";
 
-const KEY = "pos-demo";
-const ALL = ["sell_restaurant", "sell_butchery", "take_payment", "give_discount", "void_sale", "view_all_sales", "manage_rooms", "manage_stock", "manage_products", "view_reports", "manage_settings", "manage_staff"];
+const KEY = "pos-demo-2";
+const ALL = ["sell_restaurant", "sell_pub", "sell_butchery", "take_payment", "give_discount", "void_sale", "view_all_sales", "manage_rooms", "manage_stock", "manage_products", "view_reports", "manage_settings", "manage_staff"];
 export const ROLES = {
-  Manager: ALL, Cashier: ["sell_restaurant", "sell_butchery", "take_payment"], Waiter: ["sell_restaurant"],
+  Manager: ALL, Cashier: ["sell_restaurant", "sell_pub", "sell_butchery", "take_payment"], Waiter: ["sell_restaurant", "sell_pub"], Bartender: ["sell_pub", "take_payment"],
   Butcher: ["sell_butchery", "take_payment"], Receptionist: ["manage_rooms", "take_payment"], Storekeeper: ["manage_stock"],
 };
 const MENU = [
@@ -13,12 +13,15 @@ const MENU = [
   ["restaurant", "Mains", [["Beef stew and rice", "each", 10, 4], ["Fried fish and ugali", "each", 12, 5.5], ["Vegetable curry", "each", 8.5, 2.6]]],
   ["restaurant", "Sides", [["Chips", "each", 3.5, 0.9], ["Sauteed greens", "each", 3, 0.7], ["Tomato and onion salad", "each", 2.5, 0.6]]],
   ["restaurant", "Drinks", [["Tea with milk", "each", 2, 0.4], ["Black coffee", "each", 2.5, 0.5], ["Soda, 500 ml", "each", 2.5, 1.1, 48, 12], ["Water, 1 litre", "each", 2, 0.6, 60, 12]]],
+  ["pub", "Beer and cider", [["Lager, 500 ml bottle", "each", 3.5, 1.9, 72, 24], ["Stout, 500 ml bottle", "each", 4, 2.2, 48, 12], ["Draught beer, pint", "each", 4.5, 1.8], ["Cider, 330 ml bottle", "each", 3.8, 2, 36, 12]]],
+  ["pub", "Spirits", [["Whisky, single", "each", 4, 1.3], ["Gin, single", "each", 3.5, 1], ["Vodka, single", "each", 3.5, 1]]],
+  ["pub", "Wine and mixers", [["Red wine, glass", "each", 5, 1.9], ["White wine, glass", "each", 5, 1.9], ["Tonic water, 300 ml", "each", 2, 0.8, 40, 12]]],
   ["butchery", "Beef", [["Beef on bone", "kg", 9.9, 6.8, 42, 8], ["Beef boneless", "kg", 12.9, 9, 28, 6], ["Fillet steak", "kg", 24, 16.5, 7.5, 3], ["Minced beef", "kg", 11.5, 7.9, 15, 4]]],
   ["butchery", "Goat and lamb", [["Goat meat", "kg", 14.5, 10.2, 22, 5], ["Lamb chops", "kg", 21, 14.8, 9, 3]]],
   ["butchery", "Poultry", [["Whole chicken", "each", 12, 8, 18, 5], ["Chicken wings", "kg", 8.5, 5.2, 11, 3]]],
   ["butchery", "Offal and sausages", [["Liver", "kg", 8, 4.6, 6, 2], ["Tripe", "kg", 6, 3.1, 2.5, 3], ["Beef sausages", "kg", 10.5, 6.4, 14, 4]]],
 ];
-const BUSINESS = { name: "Hotel & Butchery", address: "Demo", phone: "", currency: "$", timezone: undefined, tax_name: "Tax", tax_rate: "0.00", rooms_taxable: true, receipt_footer: "Thank you, come again" };
+const BUSINESS = { name: "Restaurant & Pub", address: "Demo", phone: "", till_number: "3305783", currency: "$", timezone: undefined, tax_name: "Tax", tax_rate: "0.00", rooms_taxable: true, receipt_footer: "Thank you, come again" };
 
 const dayOf = (d) => { d = new Date(d); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 const today = () => dayOf(Date.now());
@@ -46,7 +49,7 @@ function seed() {
   for (const [department, name, items] of MENU) {
     const c = { id: id(), name, department, position: db.categories.length };
     db.categories.push(c);
-    for (const [n, unit, price, cost, stock, low] of items) db.products.push({ id: id(), name: n, category: c.id, code: "", unit, price: price.toFixed(2), cost: cost.toFixed(2), taxable: department === "restaurant", track_stock: stock !== undefined, stock: stock || 0, low_stock: low || 0, active: true });
+    for (const [n, unit, price, cost, stock, low] of items) db.products.push({ id: id(), name: n, category: c.id, code: "", unit, price: price.toFixed(2), cost: cost.toFixed(2), taxable: department !== "butchery", track_stock: stock !== undefined, stock: stock || 0, low_stock: low || 0, active: true });
   }
   for (const [number, kind, rate] of [["101", "Single", 45], ["102", "Single", 45], ["103", "Double", 65], ["104", "Double", 65], ["201", "Twin", 70], ["202", "Family", 95]]) db.rooms.push({ id: id(), number, kind, rate: rate.toFixed(2), status: number === "201" ? "cleaning" : "ready" });
   // A week of sample trade, so reports have something to show.
@@ -54,7 +57,7 @@ function seed() {
   const at = (back, hour, min = 0) => { const d = new Date(); d.setDate(d.getDate() - back); d.setHours(hour, min, 0, 0); return new Date(Math.min(d, Date.now() - 6e4)).toISOString(); };
   const old = { id: id(), role: "Cashier", opened_at: at(6, 7), closed_at: at(1, 21), opening_cash: 10000, moves: [], note: "" };
   db.shifts.push(old);
-  const BASKETS = [[["Beef boneless", 1.5], ["Soda, 500 ml", 2]], [["Grilled goat, half kilo", 2], ["Sauteed greens", 2], ["Tea with milk", 2]], [["Goat meat", 2]], [["Beef stew and rice", 3], ["Water, 1 litre", 3]], [["Beef on bone", 2.25], ["Beef sausages", 0.5]], [["Quarter chicken and chips", 2], ["Soda, 500 ml", 2]], [["Fillet steak", 0.8]]];
+  const BASKETS = [[["Draught beer, pint", 4], ["Lager, 500 ml bottle", 3]], [["Whisky, single", 2], ["Quarter chicken and chips", 1]], [["Beef boneless", 1.5], ["Soda, 500 ml", 2]], [["Grilled goat, half kilo", 2], ["Sauteed greens", 2], ["Tea with milk", 2]], [["Goat meat", 2]], [["Beef stew and rice", 3], ["Water, 1 litre", 3]], [["Beef on bone", 2.25], ["Beef sausages", 0.5]], [["Quarter chicken and chips", 2], ["Soda, 500 ml", 2]], [["Fillet steak", 0.8]]];
   for (let back = 6; back >= 0; back--) for (let k = 0; k < 4 + ((back * 3) % 4); k++) {
     const b = BASKETS[(back * 2 + k) % BASKETS.length], when = at(back, 9 + k * 2, (k * 17) % 60);
     const o = { id: ++db.bills, uuid: `sample-${db.bills}`, status: "paid", table: "", staff: k % 2 ? "Waiter" : "Cashier", closed_by: "Cashier", discount: 0, version: 1, created_at: when, closed_at: when, void_reason: "", stay: null,
@@ -109,7 +112,7 @@ function refund(method, amount, target) { if (amount > 0) { if (!["cash", "card"
 const visible = (o) => can("view_all_sales") || o.staff === db.role || o.closed_by === db.role || (o.status === "open" && can("take_payment"));
 
 function saveOrder(d, orderId) {
-  if (!can("sell_restaurant") && !can("sell_butchery") && !can("take_payment")) fail("You do not have the right to sell.", 403);
+  if (!["sell_restaurant", "sell_pub", "sell_butchery", "take_payment"].some(can)) fail("You do not have the right to sell.", 403);
   let o;
   if (!orderId) {
     const done = db.orders.find((x) => x.uuid === d.uuid);
