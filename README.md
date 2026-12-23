@@ -9,6 +9,10 @@ A till for a business that runs a restaurant, a butchery and guest rooms.
 
 GitHub Pages only serves plain files and cannot run Python, so Django needs its own host. The steps below use PythonAnywhere. Any host with Python 3.10+, HTTPS and a disk that is kept between restarts will do.
 
+## Demo
+
+Until a backend address is set in `docs/config.js`, the published till opens as a demo with sample data. Use "View as" at the top to see what each role can do. Demo data lives only in the visitor's browser and never reaches a server. **Do not trade on the demo.** Setting `API_URL` turns it off and shows the sign-in page.
+
 ## Try it on your own computer
 
 You need Python 3.10 or newer. Open a terminal in this folder:
@@ -88,7 +92,7 @@ Turn on **Force HTTPS** and press **Reload**. `https://yourname.pythonanywhere.c
 ### 2. Till on GitHub Pages
 
 1. In `docs/config.js`, set `API_URL: "https://yourname.pythonanywhere.com"`. Commit and push.
-2. On GitHub: **Settings > Pages**, source **Deploy from a branch**, branch `main`, folder `/docs`.
+2. On GitHub: **Settings > Pages**, source **Deploy from a branch**, branch `main`, folder `/docs`. (The top folder also works: it forwards to the till.)
 3. After a minute or two the till is at `https://rokit12.github.io/posidea/`.
 
 ## Before you open for business

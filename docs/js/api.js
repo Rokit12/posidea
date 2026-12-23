@@ -5,7 +5,9 @@ const tidy = (u) => (u || "").trim().replace(/\/+$/, "").replace(/\/(api|admin)$
 export const server = {
   fixed: tidy(window.POS_CONFIG?.API_URL),
   get url() { return this.fixed || localStorage.getItem("pos-server") || (LOCAL ? `http://${location.hostname}:8000` : ""); },
-  set url(v) { localStorage.setItem("pos-server", tidy(v)); },
+  set url(v) { v ? localStorage.setItem("pos-server", tidy(v)) : localStorage.removeItem("pos-server"); },
+  // With no server set up yet, the till runs on sample data in the browser. Add ?demo to see it on localhost.
+  get demo() { return !this.fixed && !localStorage.getItem("pos-server") && (!LOCAL || location.search === "?demo"); },
 };
 export const session = {
   get token() { return sessionStorage.getItem("pos-token"); },
@@ -15,6 +17,7 @@ let signedOut = () => {};
 export const onSignedOut = (f) => { signedOut = f; };
 
 export async function api(path, data, method = data ? "POST" : "GET") {
+  if (server.demo) return (await import("./demo.js")).handle(path, data, method);
   if (!server.url) throw new Error("Enter the server address first.");
   if (location.protocol === "https:" && /^http:\/\/(?!localhost|127\.0\.0\.1)/.test(server.url)) throw new Error("The server address must start with https://");
   let r;
