@@ -22,6 +22,10 @@ class Base(TestCase):
         for role in ("Manager", "Cashier", "Waiter", "Bartender", "Butcher", "Receptionist", "Storekeeper"):
             u = User.objects.create_user(role.lower(), password=PW, is_staff=role == "Manager")
             u.groups.add(Group.objects.get(name=role))
+        # Fixed prices, so changing the sample menu never breaks these tests.
+        for name, price in (("Beef boneless", "12.90"), ("Beef burger", "9.50"), ("Soda, 500 ml", "2.50"), ("Lager, 500 ml bottle", "3.50")):
+            Product.objects.filter(name=name).update(price=price)
+        Room.objects.filter(number="103").update(rate=65)
         cls.beef = Product.objects.get(name="Beef boneless")   # 12.90 a kilo, 28 kg, untaxed
         cls.burger = Product.objects.get(name="Beef burger")   # 9.50, taxed, not tracked
         cls.soda = Product.objects.get(name="Soda, 500 ml")    # 2.50, 48 in stock

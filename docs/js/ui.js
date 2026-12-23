@@ -19,10 +19,10 @@ export const cents = (v) => Math.round(Number(v || 0) * 100);
 export const lineCents = (qty, price) => Math.floor((Math.round(Number(qty) * 1e6) * cents(price) + 500000) / 1e6);
 export const plain = (c) => (c / 100).toFixed(2);
 
-let business = { currency: "$", timezone: undefined };
+let business = { currency: "KSh", timezone: undefined };
 export const setBusiness = (b) => { business = b; };
 export function money(c) {
-  const s = (Math.abs(c) / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const s = (Math.abs(c) / 100).toLocaleString("en-US", { minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2 });
   const gap = /[a-z]$/i.test(business.currency) ? "\u00a0" : "";
   return (c < 0 ? "-" : "") + business.currency + gap + s;
 }

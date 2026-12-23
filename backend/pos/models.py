@@ -46,7 +46,7 @@ class Department(models.TextChoices):
 
 def valid_timezone(value):
     if value not in zoneinfo.available_timezones():
-        raise ValidationError("Use a name such as America/Detroit or Africa/Nairobi.")
+        raise ValidationError("Use a name such as Africa/Nairobi.")
 
 
 class Business(models.Model):
@@ -55,9 +55,9 @@ class Business(models.Model):
     phone = models.CharField(max_length=40, blank=True)
     till_number = models.CharField(max_length=20, blank=True, default="3305783",
                                    help_text="Mobile money till number, printed on receipts. Leave empty to hide it.")
-    currency = models.CharField(max_length=6, default="$", help_text="Shown before prices, such as $ or KSh")
-    timezone = models.CharField("time zone", max_length=60, default="America/Detroit", validators=[valid_timezone],
-                                help_text="Such as America/Detroit or Africa/Nairobi. Decides when each day starts in reports.")
+    currency = models.CharField(max_length=6, default="KSh", help_text="Shown before prices, such as KSh or $")
+    timezone = models.CharField("time zone", max_length=60, default="Africa/Nairobi", validators=[valid_timezone],
+                                help_text="Such as Africa/Nairobi. Decides when each day starts in reports.")
     tax_name = models.CharField(max_length=20, default="Tax")
     tax_rate = models.DecimalField("tax rate %", max_digits=5, decimal_places=2, default=0,
                                    validators=[MinValueValidator(0), MaxValueValidator(100)],

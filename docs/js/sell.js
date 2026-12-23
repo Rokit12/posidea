@@ -52,7 +52,7 @@ export function payDialog(title, due, send, { rooms, label = "Take payment" } = 
     refField.hidden = method === "cash";
     if (tillNumber) tillNumber.hidden = method !== "mobile";
     pay.placeholder = plain(left());
-    const steps = [...new Set([5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000].map((n) => Math.ceil(left() / (n * 100)) * n * 100))].filter((n) => n > left()).slice(0, 4);
+    const steps = [...new Set([50, 100, 200, 500, 1000, 2000, 5000].map((n) => Math.ceil(left() / (n * 100)) * n * 100))].filter((n) => n > left()).slice(0, 4);
     quick.replaceChildren(...(method === "cash" ? steps.map((n) => h("button", { type: "button", onclick: () => { pay.value = plain(n); paint(); } }, money(n))) : []));
     list.replaceChildren(...parts.map((p) => h("li", {}, `${METHODS[p.method]} ${money(p.cents)}`)));
   };

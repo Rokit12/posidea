@@ -91,7 +91,7 @@ dialog > header { display: flex; align-items: center; gap: 12px; padding: 14px 2
 
 /* Reports */
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin: 0 0 24px; background: #fff; border: 1px solid var(--grout); } .facts div { padding: 14px 16px; } .facts dt { color: var(--soft); } .facts dd { margin: 0; font-size: 1.35rem; font-weight: 750; font-stretch: 88%; }
-.columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 24px; } .bars { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; } .bars li { display: grid; grid-template-columns: 124px 1fr auto; align-items: center; gap: 12px; } .bars i { height: 18px; background: #d6e1dd; } .bars b { display: block; height: 100%; background: var(--green); }
+.columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 24px; } .bars { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; } .bars li { display: grid; grid-template-columns: 110px minmax(40px, 1fr) minmax(150px, auto); align-items: center; gap: 12px; } .bars li > :last-child { text-align: right; } .bars i { height: 18px; background: #d6e1dd; } .bars b { display: block; height: 100%; background: var(--green); }
 
 #toasts { position: fixed; inset: auto; margin: 0; padding: 0; border: 0; background: none; overflow: visible; z-index: 20; bottom: 20px; left: 50%; transform: translateX(-50%); display: grid; gap: 8px; width: max-content; max-width: calc(100vw - 32px); } .toast { background: var(--ink); color: #fff; padding: 12px 18px; font-weight: 600; } .toast.bad { background: var(--beef); }
 #print { display: none; }

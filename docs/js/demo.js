@@ -2,26 +2,26 @@
 // It follows the same rules and gives the same answers. Data stays in this browser.
 import { addDays, cents, lineCents, plain, qty as showQty } from "./ui.js";
 
-const KEY = "pos-demo-2";
+const KEY = "pos-demo-3";
 const ALL = ["sell_restaurant", "sell_pub", "sell_butchery", "take_payment", "give_discount", "void_sale", "view_all_sales", "manage_rooms", "manage_stock", "manage_products", "view_reports", "manage_settings", "manage_staff"];
 export const ROLES = {
   Manager: ALL, Cashier: ["sell_restaurant", "sell_pub", "sell_butchery", "take_payment"], Waiter: ["sell_restaurant", "sell_pub"], Bartender: ["sell_pub", "take_payment"],
   Butcher: ["sell_butchery", "take_payment"], Receptionist: ["manage_rooms", "take_payment"], Storekeeper: ["manage_stock"],
 };
 const MENU = [
-  ["restaurant", "Grill", [["Grilled goat, half kilo", "each", 14, 7], ["Grilled beef, half kilo", "each", 13, 6.5], ["Quarter chicken and chips", "each", 11, 4.5], ["Beef burger", "each", 9.5, 3.8]]],
-  ["restaurant", "Mains", [["Beef stew and rice", "each", 10, 4], ["Fried fish and ugali", "each", 12, 5.5], ["Vegetable curry", "each", 8.5, 2.6]]],
-  ["restaurant", "Sides", [["Chips", "each", 3.5, 0.9], ["Sauteed greens", "each", 3, 0.7], ["Tomato and onion salad", "each", 2.5, 0.6]]],
-  ["restaurant", "Drinks", [["Tea with milk", "each", 2, 0.4], ["Black coffee", "each", 2.5, 0.5], ["Soda, 500 ml", "each", 2.5, 1.1, 48, 12], ["Water, 1 litre", "each", 2, 0.6, 60, 12]]],
-  ["pub", "Beer and cider", [["Lager, 500 ml bottle", "each", 3.5, 1.9, 72, 24], ["Stout, 500 ml bottle", "each", 4, 2.2, 48, 12], ["Draught beer, pint", "each", 4.5, 1.8], ["Cider, 330 ml bottle", "each", 3.8, 2, 36, 12]]],
-  ["pub", "Spirits", [["Whisky, single", "each", 4, 1.3], ["Gin, single", "each", 3.5, 1], ["Vodka, single", "each", 3.5, 1]]],
-  ["pub", "Wine and mixers", [["Red wine, glass", "each", 5, 1.9], ["White wine, glass", "each", 5, 1.9], ["Tonic water, 300 ml", "each", 2, 0.8, 40, 12]]],
-  ["butchery", "Beef", [["Beef on bone", "kg", 9.9, 6.8, 42, 8], ["Beef boneless", "kg", 12.9, 9, 28, 6], ["Fillet steak", "kg", 24, 16.5, 7.5, 3], ["Minced beef", "kg", 11.5, 7.9, 15, 4]]],
-  ["butchery", "Goat and lamb", [["Goat meat", "kg", 14.5, 10.2, 22, 5], ["Lamb chops", "kg", 21, 14.8, 9, 3]]],
-  ["butchery", "Poultry", [["Whole chicken", "each", 12, 8, 18, 5], ["Chicken wings", "kg", 8.5, 5.2, 11, 3]]],
-  ["butchery", "Offal and sausages", [["Liver", "kg", 8, 4.6, 6, 2], ["Tripe", "kg", 6, 3.1, 2.5, 3], ["Beef sausages", "kg", 10.5, 6.4, 14, 4]]],
+  ["restaurant", "Grill", [["Grilled goat, half kilo", "each", 750, 420], ["Grilled beef, half kilo", "each", 600, 350], ["Quarter chicken and chips", "each", 550, 260], ["Beef burger", "each", 450, 190]]],
+  ["restaurant", "Mains", [["Beef stew and rice", "each", 350, 150], ["Fried fish and ugali", "each", 600, 300], ["Vegetable curry", "each", 300, 100]]],
+  ["restaurant", "Sides", [["Chips", "each", 150, 45], ["Sauteed greens", "each", 80, 25], ["Tomato and onion salad", "each", 70, 20]]],
+  ["restaurant", "Drinks", [["Tea with milk", "each", 50, 12], ["Black coffee", "each", 100, 25], ["Soda, 500 ml", "each", 80, 50, 48, 12], ["Water, 1 litre", "each", 80, 35, 60, 12]]],
+  ["pub", "Beer and cider", [["Lager, 500 ml bottle", "each", 250, 165, 72, 24], ["Stout, 500 ml bottle", "each", 280, 190, 48, 12], ["Draught beer, pint", "each", 300, 150], ["Cider, 330 ml bottle", "each", 300, 200, 36, 12]]],
+  ["pub", "Spirits", [["Whisky, single", "each", 250, 110], ["Gin, single", "each", 200, 80], ["Vodka, single", "each", 200, 80]]],
+  ["pub", "Wine and mixers", [["Red wine, glass", "each", 400, 180], ["White wine, glass", "each", 400, 180], ["Tonic water, 300 ml", "each", 100, 60, 40, 12]]],
+  ["butchery", "Beef", [["Beef on bone", "kg", 650, 520, 42, 8], ["Beef boneless", "kg", 800, 640, 28, 6], ["Fillet steak", "kg", 1200, 900, 7.5, 3], ["Minced beef", "kg", 750, 600, 15, 4]]],
+  ["butchery", "Goat and lamb", [["Goat meat", "kg", 900, 720, 22, 5], ["Lamb chops", "kg", 1100, 850, 9, 3]]],
+  ["butchery", "Poultry", [["Whole chicken", "each", 600, 450, 18, 5], ["Chicken wings", "kg", 550, 400, 11, 3]]],
+  ["butchery", "Offal and sausages", [["Liver", "kg", 700, 520, 6, 2], ["Tripe", "kg", 400, 250, 2.5, 3], ["Beef sausages", "kg", 650, 450, 14, 4]]],
 ];
-const BUSINESS = { name: "Restaurant & Pub", address: "Demo", phone: "", till_number: "3305783", currency: "$", timezone: undefined, tax_name: "Tax", tax_rate: "0.00", rooms_taxable: true, receipt_footer: "Thank you, come again" };
+const BUSINESS = { name: "Restaurant & Pub", address: "Demo", phone: "", till_number: "3305783", currency: "KSh", timezone: undefined, tax_name: "Tax", tax_rate: "0.00", rooms_taxable: true, receipt_footer: "Thank you, come again" };
 
 const dayOf = (d) => { d = new Date(d); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 const today = () => dayOf(Date.now());
@@ -51,11 +51,11 @@ function seed() {
     db.categories.push(c);
     for (const [n, unit, price, cost, stock, low] of items) db.products.push({ id: id(), name: n, category: c.id, code: "", unit, price: price.toFixed(2), cost: cost.toFixed(2), taxable: department !== "butchery", track_stock: stock !== undefined, stock: stock || 0, low_stock: low || 0, active: true });
   }
-  for (const [number, kind, rate] of [["101", "Single", 45], ["102", "Single", 45], ["103", "Double", 65], ["104", "Double", 65], ["201", "Twin", 70], ["202", "Family", 95]]) db.rooms.push({ id: id(), number, kind, rate: rate.toFixed(2), status: number === "201" ? "cleaning" : "ready" });
+  for (const [number, kind, rate] of [["101", "Single", 1500], ["102", "Single", 1500], ["103", "Double", 2500], ["104", "Double", 2500], ["201", "Twin", 2800], ["202", "Family", 4000]]) db.rooms.push({ id: id(), number, kind, rate: rate.toFixed(2), status: number === "201" ? "cleaning" : "ready" });
   // A week of sample trade, so reports have something to show.
   const p = (n) => db.products.find((x) => x.name === n), t = today();
   const at = (back, hour, min = 0) => { const d = new Date(); d.setDate(d.getDate() - back); d.setHours(hour, min, 0, 0); return new Date(Math.min(d, Date.now() - 6e4)).toISOString(); };
-  const old = { id: id(), role: "Cashier", opened_at: at(6, 7), closed_at: at(1, 21), opening_cash: 10000, moves: [], note: "" };
+  const old = { id: id(), role: "Cashier", opened_at: at(6, 7), closed_at: at(1, 21), opening_cash: 500000, moves: [], note: "" };
   db.shifts.push(old);
   const BASKETS = [[["Draught beer, pint", 4], ["Lager, 500 ml bottle", 3]], [["Whisky, single", 2], ["Quarter chicken and chips", 1]], [["Beef boneless", 1.5], ["Soda, 500 ml", 2]], [["Grilled goat, half kilo", 2], ["Sauteed greens", 2], ["Tea with milk", 2]], [["Goat meat", 2]], [["Beef stew and rice", 3], ["Water, 1 litre", 3]], [["Beef on bone", 2.25], ["Beef sausages", 0.5]], [["Quarter chicken and chips", 2], ["Soda, 500 ml", 2]], [["Fillet steak", 0.8]]];
   for (let back = 6; back >= 0; back--) for (let k = 0; k < 4 + ((back * 3) % 4); k++) {
@@ -69,8 +69,8 @@ function seed() {
   const waiting = { id: ++db.bills, uuid: "sample-open", status: "open", table: "Table 4", staff: "Waiter", closed_by: "", discount: 0, version: 1, created_at: at(0, new Date().getHours()), closed_at: null, void_reason: "", stay: null,
     items: [["Fried fish and ugali", 1], ["Black coffee", 1]].map(([n, q]) => ({ id: id(), product: p(n).id, name: n, unit: "each", price: p(n).price, cost: p(n).cost, qty: q, note: "", department: "restaurant" })) };
   price(waiting); db.orders.push(waiting);
-  db.stays.push({ id: id(), room: db.rooms[2].id, guest: "Grace Mwangi", phone: "555 0134", id_number: "", arrive: addDays(t, -2), depart: addDays(t, 1), rate: "65.00", status: "active", checked_out_at: null },
-    { id: id(), room: db.rooms[5].id, guest: "The Daniels family", phone: "555 0178", id_number: "", arrive: addDays(t, 2), depart: addDays(t, 5), rate: "95.00", status: "reserved", checked_out_at: null });
+  db.stays.push({ id: id(), room: db.rooms[2].id, guest: "Grace Mwangi", phone: "", id_number: "", arrive: addDays(t, -2), depart: addDays(t, 1), rate: "2500.00", status: "active", checked_out_at: null },
+    { id: id(), room: db.rooms[5].id, guest: "The Daniels family", phone: "", id_number: "", arrive: addDays(t, 2), depart: addDays(t, 5), rate: "4000.00", status: "reserved", checked_out_at: null });
 }
 function load() {
   if (db) return;
