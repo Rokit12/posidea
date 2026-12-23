@@ -1,0 +1,154 @@
+# Hotel and butchery POS
+
+A till for a business that runs a restaurant, a butchery and guest rooms.
+
+| Folder | What it is | Where it runs |
+|---|---|---|
+| `docs/` | The till that staff use | GitHub Pages |
+| `backend/` | Django: data, sign-in, admin site, staff rights | A Python host |
+
+GitHub Pages only serves plain files and cannot run Python, so Django needs its own host. The steps below use PythonAnywhere. Any host with Python 3.10+, HTTPS and a disk that is kept between restarts will do.
+
+## Try it on your own computer
+
+You need Python 3.10 or newer. Open a terminal in this folder:
+
+```bash
+cd backend
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+cp .env.example .env               # Windows: copy .env.example .env
+python manage.py migrate
+python manage.py setup_pos --demo  # leave out --demo to start empty
+python manage.py createsuperuser   # this is the owner's sign-in
+python manage.py runserver
+```
+
+In a second terminal, from this folder:
+
+```bash
+python -m http.server 8080 --directory docs
+```
+
+- Till: http://localhost:8080
+- Admin: http://localhost:8000/admin/
+
+The same username and password work in both.
+
+## Put it online
+
+### 1. Backend on PythonAnywhere
+
+In a Bash console there:
+
+```bash
+git clone https://github.com/Rokit12/posidea.git pos
+cd pos/backend
+python3 -m venv ~/posenv
+source ~/posenv/bin/activate
+python --version                   # note it, you need it below
+pip install -r requirements.txt
+cp .env.example .env
+python -c "import secrets; print(secrets.token_urlsafe(50))"
+nano .env
+```
+
+Fill in `.env`:
+
+```
+DEBUG=0
+SECRET_KEY=the long text printed above
+ALLOWED_HOSTS=yourname.pythonanywhere.com
+FRONTEND_ORIGINS=https://rokit12.github.io
+TILL_URL=https://rokit12.github.io/posidea/
+```
+
+`FRONTEND_ORIGINS` has no repository name and no slash at the end. Then:
+
+```bash
+python manage.py migrate
+python manage.py setup_pos         # add --demo for sample products and rooms
+python manage.py createsuperuser
+python manage.py collectstatic --noinput
+```
+
+On the **Web** tab: add a web app, choose **Manual configuration**, and pick the Python version you noted. Set the virtualenv to `/home/yourname/posenv`. Open the WSGI configuration file, delete what is there, and put:
+
+```python
+import os, sys
+sys.path.insert(0, "/home/yourname/pos/backend")
+os.environ["DJANGO_SETTINGS_MODULE"] = "config.settings"
+from django.core.wsgi import get_wsgi_application
+application = get_wsgi_application()
+```
+
+Turn on **Force HTTPS** and press **Reload**. `https://yourname.pythonanywhere.com/admin/` should show the sign-in page.
+
+### 2. Till on GitHub Pages
+
+1. In `docs/config.js`, set `API_URL: "https://yourname.pythonanywhere.com"`. Commit and push.
+2. On GitHub: **Settings > Pages**, source **Deploy from a branch**, branch `main`, folder `/docs`.
+3. After a minute or two the till is at `https://rokit12.github.io/posidea/`.
+
+## Before you open for business
+
+In the admin site, open **Business settings** and set the name, currency, time zone and tax. Prices include tax. Untick "Taxed" on products that are exempt.
+
+Then make one account per person, so that each sale carries the right name.
+
+## Staff and rights
+
+In the admin site:
+
+- **Staff**: add people, tick their roles, reset passwords. Untick *Active* when someone leaves.
+- **Roles and rights**: tick what each role may do, or add roles of your own.
+
+Changes apply immediately to what the server allows. Staff see changed buttons after they reload the till.
+
+| Right | Manager | Cashier | Waiter | Butcher | Receptionist | Storekeeper |
+|---|---|---|---|---|---|---|
+| Sell from the restaurant menu | yes | yes | yes | | | |
+| Sell from the butchery | yes | yes | | yes | | |
+| Take payments and open a cash shift | yes | yes | | yes | yes | |
+| Give discounts | yes | | | | | |
+| Void sales, remove items from saved bills | yes | | | | | |
+| See sales made by other staff | yes | | | | | |
+| Manage rooms, bookings and guests | yes | | | | yes | |
+| Receive, count and write off stock | yes | | | | | yes |
+| Add products and change prices | yes | | | | | |
+| See reports and all cash shifts | yes | | | | | |
+| Change business settings | yes | | | | | |
+| Manage staff accounts and roles | yes | | | | | |
+
+A person needs *Can sign in to this admin site* ticked to open the admin at all. Managers cannot give out a right they do not hold, and cannot change the owner's account. The server checks every right, so hiding a button is never the only protection.
+
+## Looking after it
+
+**Back up every day.** Everything is in one file, `backend/db.sqlite3`. To make a safe copy while the till is in use, then download the copy:
+
+```bash
+python manage.py shell -c "import sqlite3; from django.db import connection as c; c.ensure_connection(); d = sqlite3.connect('backup.sqlite3'); c.connection.backup(d); d.close()"
+```
+
+**Update** after changing the code: `git pull`, `python manage.py migrate`, `python manage.py collectstatic --noinput`, then Reload.
+
+**Run the tests:** `DEBUG=1 python manage.py test`
+
+## If something goes wrong
+
+| What you see | What to check |
+|---|---|
+| "Could not reach the server" | Open the backend's `/api/health/` in a browser. If it answers, `FRONTEND_ORIGINS` does not match the till's address. Fix `.env` and reload the web app. |
+| Bad Request (400) on the backend | `ALLOWED_HOSTS` does not list the backend's address. |
+| The admin has no styling | Run `collectstatic` and reload the web app. |
+| "That address is not a till server" | `API_URL` in `docs/config.js` points to the wrong place. |
+
+## What it does not do
+
+- It needs an internet connection. A bill in progress is kept in the browser, but it cannot be saved until the connection is back.
+- Card and mobile money payments are recorded, not charged. Take the money on your card machine or phone, then record it.
+- It does not read a scale directly: type the weight. USB barcode scanners that type like a keyboard work in the search box.
+- It does not send invoices to a tax authority.
+
+The Archivo font in `docs/fonts` is under the SIL Open Font License.

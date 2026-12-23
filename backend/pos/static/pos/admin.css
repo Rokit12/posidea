@@ -1,0 +1,11 @@
+:root, html[data-theme="light"] {
+  --primary: #14513f; --secondary: #14513f; --accent: #f0c65a; --header-bg: #14513f; --header-link-color: #fff;
+  --breadcrumbs-bg: #1c6550; --breadcrumbs-link-color: #fff; --link-fg: #14513f; --link-hover-color: #a3262f;
+  --button-bg: #14513f; --button-hover-bg: #0e3c2f; --default-button-bg: #14513f; --default-button-hover-bg: #0e3c2f;
+}
+html[data-theme="dark"] { --header-bg: #0e3c2f; --secondary: #0e3c2f; --breadcrumbs-bg: #14513f; --accent: #f0c65a; }
+/* Rights and roles read as a plain list of large tick boxes */
+form .aligned div:has(> div > label > input[type="checkbox"]) > div { padding: 5px 0; }
+form .aligned [id^="id_permissions"] label, form .aligned [id^="id_user_permissions"] label, form .aligned [id^="id_groups"] label {
+  width: auto; min-width: 0; float: none; font-weight: 400; font-size: 14px; color: var(--body-fg); display: inline-flex; gap: 8px; align-items: center; padding: 0;
+}
