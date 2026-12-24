@@ -3,10 +3,111 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>StopOver Chomazone</title>
-<!-- Opens the till when GitHub Pages is set to publish the top folder instead of /docs. -->
-<meta http-equiv="refresh" content="0; url=docs/">
-<link rel="canonical" href="docs/">
+<title>StopOver Chomazone | Nyama choma, pub, butchery and rooms</title>
+<meta name="description" content="Nyama choma off the charcoal, cold drinks, fresh meat by the kilo and rooms for the night at StopOver Chomazone.">
+<meta property="og:title" content="StopOver Chomazone">
+<meta property="og:description" content="Nyama choma off the charcoal, cold drinks, fresh meat by the kilo and rooms for the night.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rokit12.github.io/posidea/">
+<meta property="og:image" content="https://rokit12.github.io/posidea/site/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f8c62c">
+<link rel="icon" href="site/icon.svg" type="image/svg+xml">
+<link rel="preload" href="till/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site/style.css">
 </head>
-<body><p><a href="docs/">Open the till</a></p></body>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <nav aria-label="Main">
+    <a href="#choma">Choma</a><a href="#pub">Pub</a><a href="#butchery">Butchery</a><a href="#rooms">Rooms</a>
+    <a class="staff" href="till/">Staff till</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero">
+  <h1><span>StopOver</span> <span>Chomazone</span></h1>
+  <p class="lead">Nyama choma off the charcoal, cold drinks to go with it, and a bed if the road can wait until morning.</p>
+  <p class="go"><a class="button" id="call" hidden></a><a class="button" href="#choma">See what’s cooking</a></p>
+  <svg class="grill" viewBox="0 -24 1200 454" role="img" aria-label="A drum grill loaded with ribs, sausages, a goat leg and maize over glowing charcoal">
+    <g class="smoke" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round">
+      <path d="M392 122c-26-26 24-40 0-70s22-34 4-52"/><path d="M640 104c-26-24 24-38 0-66s18-28 6-44"/><path d="M842 122c-26-26 24-40 0-70s22-34 4-52"/>
+    </g>
+    <g stroke="#17302a" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M380 330l-58 100M820 330l58 100" fill="none" stroke-width="16"/>
+      <path d="M240 214h720v22c0 74-52 124-126 124H366c-74 0-126-50-126-124z" fill="#14513f"/>
+      <path d="M240 214h720v26H240z" fill="#b3202c"/>
+      <g fill="#ff8a1f"><circle cx="420" cy="300" r="15"/><circle cx="510" cy="300" r="15"/><circle cx="600" cy="300" r="15"/><circle cx="690" cy="300" r="15"/><circle cx="780" cy="300" r="15"/></g>
+      <path d="M210 212h780" fill="none" stroke-width="12"/><path d="M990 212h64" fill="none" stroke="#8a5a2b" stroke-width="20"/>
+      <!-- ribs -->
+      <path d="M272 204c-6-34 4-66 34-70l138-10c26-2 36 22 34 48l-2 32z" fill="#b3202c"/>
+      <path d="M314 138l-6 60M350 135l-5 63M386 132l-4 66M422 130l-3 68" fill="none" stroke="#fff4dc" stroke-width="11"/>
+      <!-- sausages -->
+      <rect x="494" y="168" width="124" height="36" rx="18" fill="#d9552b"/><rect x="508" y="132" width="112" height="36" rx="18" fill="#c2441f"/>
+      <path d="M528 178l10 16M556 178l10 16M584 178l10 16M540 142l10 16M572 142l10 16" fill="none" stroke-width="5"/>
+      <!-- goat leg -->
+      <path d="M640 204c-10-54 34-92 84-84 40 6 56 34 84 40l44 8c12 2 12 20 0 21l-44 3c-30 4-40 12-60 12z" fill="#9c3b1e"/>
+      <path d="M846 166c10-14 30-10 28 4 14 4 12 22-2 24-4 12-22 10-26-4" fill="#fff4dc"/><path d="M676 172c8-20 26-28 44-26M694 188c6-8 14-12 24-12" fill="none" stroke="#f0a35e"/>
+      <!-- maize -->
+      <rect x="884" y="164" width="96" height="40" rx="20" fill="#ffe27a"/><path d="M902 166v36M920 164v40M938 164v40M956 166v36M888 184h88" fill="none" stroke-width="4"/>
+    </g>
+  </svg>
+  <div class="road" aria-hidden="true"></div>
+</section>
+
+<section class="how" id="butchery">
+  <h2>Pick your meat. We’ll light it up.</h2>
+  <p class="intro">The butchery and the grill share one roof, so you see the cut before it reaches the fire.</p>
+  <ol>
+    <li>
+      <svg viewBox="0 0 160 120" aria-hidden="true"><path d="M20 14h120" stroke="#17302a" stroke-width="8" stroke-linecap="round"/><path d="M80 14v14c0 12 14 8 12 20" fill="none" stroke="#17302a" stroke-width="7" stroke-linecap="round"/><path d="M58 50c14-14 46-12 54 8 6 18-6 24-6 38 0 14-14 20-26 18-16-2-20-16-20-30s-12-22-2-34z" fill="#b3202c" stroke="#17302a" stroke-width="6"/><path d="M74 62c8-6 18-4 22 4M76 82c6-2 12-2 16 2" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>
+      <h3>Choose the cut</h3><p>Point to the piece you like at the butchery counter.</p></li>
+    <li>
+      <svg viewBox="0 0 160 120" aria-hidden="true"><g stroke="#17302a" stroke-width="6" stroke-linejoin="round"><path d="M34 34h92l-14 14H48z" fill="#fff"/><path d="M42 112l8-52h60l8 52z" fill="#14513f"/><circle cx="80" cy="86" r="19" fill="#fff"/><path d="M80 86l9-11" stroke-linecap="round"/><path d="M52 34c0-18 16-24 30-20 16-6 28 6 26 20z" fill="#b3202c"/></g></svg>
+      <h3>Watch it weighed</h3><p>Meat is sold by the kilo. Buy by weight, or name the amount you want to spend.</p></li>
+    <li>
+      <svg viewBox="0 0 160 120" aria-hidden="true"><g stroke="#17302a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><rect x="12" y="66" width="136" height="38" rx="8" fill="#b97a3d"/><path d="M34 66c0-16 10-24 22-22s14 10 14 22zM72 66c-2-20 10-28 22-24s14 12 12 24z" fill="#9c3b1e"/><path d="M110 66c0-12 8-18 16-16s10 8 10 16z" fill="#fff"/><path d="M48 28c-8-8 6-12 0-22M84 28c-8-8 6-12 0-22" fill="none" stroke="#fff"/></g></svg>
+      <h3>Eat it hot</h3><p>It comes off the charcoal and onto the board. Or take it home fresh and cook it yourself.</p></li>
+  </ol>
+</section>
+
+<section class="board" id="choma">
+  <div class="boardhead"><h2>From the grill and the kitchen</h2><p>Order at the counter or from your table.</p></div>
+  <div class="lists">
+    <div><h3>On the charcoal</h3><ul><li>Goat</li><li>Beef</li><li>Chicken</li><li>Sausages</li></ul></div>
+    <div><h3>On the side</h3><ul><li>Ugali</li><li>Chips</li><li>Greens</li><li>Tomato and onion salad</li></ul></div>
+    <div><h3>From the kitchen</h3><ul><li>Beef stew and rice</li><li>Fried fish</li><li>Burgers</li><li>Vegetable curry</li></ul></div>
+  </div>
+</section>
+
+<div class="pair">
+  <section class="pub" id="pub">
+    <svg viewBox="0 0 220 240" aria-hidden="true"><g stroke="#17302a" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"><path d="M150 96h28c18 0 24 12 24 28v32c0 18-10 28-28 28h-24" fill="none" stroke-width="16"/><path d="M34 74h118v134c0 12-6 18-18 18H52c-12 0-18-6-18-18z" fill="#f8c62c"/><path d="M64 112v82M93 112v82M122 112v82" fill="none" stroke="#fff4c4"/><path d="M26 82c-14-20 4-42 24-36 6-26 44-30 54-8 20-14 48 0 44 24 20 6 14 30-4 30-10 0-10 22-20 22s-8-20-22-20-10 12-22 12-10-14-24-14-20 0-30-10z" fill="#fff"/></g></svg>
+    <h2>The pub</h2>
+    <p>Beer and cider, spirits, wine and sodas. Food and drinks go on one bill, so nobody has to do the maths at the end.</p>
+  </section>
+  <section class="rooms" id="rooms">
+    <svg viewBox="0 0 220 240" aria-hidden="true"><g stroke="#17302a" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"><circle cx="74" cy="60" r="40" fill="none" stroke-width="14"/><path d="M74 100v112M74 180h30M74 206h22" fill="none" stroke-width="14"/><path d="M110 74l28 26" fill="none"/><path d="M138 90l48 16c8 3 12 10 10 18l-22 74c-3 8-10 12-18 10l-34-10c-8-3-12-10-10-18l18-82z" fill="#f8c62c"/><circle cx="146" cy="112" r="7" fill="#fff"/></g></svg>
+    <h2>Stay the night</h2>
+    <p>Single, double, twin and family rooms. Put supper and drinks on your room and settle it all when you leave.</p>
+  </section>
+</div>
+
+<section class="visit">
+  <h2>Karibu</h2>
+  <dl id="details" hidden>
+    <div id="where" hidden><dt>Find us</dt><dd></dd></div>
+    <div id="hours" hidden><dt>Open</dt><dd></dd></div>
+    <div id="phone" hidden><dt>Call</dt><dd></dd></div>
+    <div id="whatsapp" hidden><dt>WhatsApp</dt><dd></dd></div>
+  </dl>
+  <p>Pull over, sit down, stay a while.</p>
+</section>
+</main>
+
+<footer><strong>StopOver Chomazone</strong><a href="till/">Staff till</a></footer>
+<script src="site/details.js"></script>
+<script src="site/site.js"></script>
+</body>
 </html>

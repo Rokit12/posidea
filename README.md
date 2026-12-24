@@ -4,14 +4,20 @@ A till for a restaurant and pub, with a butchery counter and guest rooms. A depa
 
 | Folder | What it is | Where it runs |
 |---|---|---|
-| `docs/` | The till that staff use | GitHub Pages |
+| `index.html`, `site/` | The public landing page | GitHub Pages |
+| `till/` | The till that staff use | GitHub Pages |
+| `docs/` | Only sends old bookmarks to the till | GitHub Pages |
 | `backend/` | Django: data, sign-in, admin site, staff rights | A Python host |
 
 GitHub Pages only serves plain files and cannot run Python, so Django needs its own host. The steps below use PythonAnywhere. Any host with Python 3.10+, HTTPS and a disk that is kept between restarts will do.
 
+## The public website
+
+The landing page is `index.html`. Put your phone, WhatsApp, location, map link and opening hours in `site/details.js`; anything left empty stays hidden. The dishes and rooms are listed in `index.html`.
+
 ## Demo
 
-Until a backend address is set in `docs/config.js`, the published till opens as a demo with sample data. Use "View as" at the top to see what each role can do. Demo data lives only in the visitor's browser and never reaches a server. **Do not trade on the demo.** Setting `API_URL` turns it off and shows the sign-in page.
+Until a backend address is set in `till/config.js`, the published till opens as a demo with sample data. Use "View as" at the top to see what each role can do. Demo data lives only in the visitor's browser and never reaches a server. **Do not trade on the demo.** Setting `API_URL` turns it off and shows the sign-in page.
 
 ## Try it on your own computer
 
@@ -32,10 +38,11 @@ python manage.py runserver
 In a second terminal, from this folder:
 
 ```bash
-python -m http.server 8080 --directory docs
+python -m http.server 8080
 ```
 
-- Till: http://localhost:8080
+- Website: http://localhost:8080
+- Till: http://localhost:8080/till/
 - Admin: http://localhost:8000/admin/
 
 The same username and password work in both.
@@ -65,7 +72,7 @@ DEBUG=0
 SECRET_KEY=the long text printed above
 ALLOWED_HOSTS=yourname.pythonanywhere.com
 FRONTEND_ORIGINS=https://rokit12.github.io
-TILL_URL=https://rokit12.github.io/posidea/
+TILL_URL=https://rokit12.github.io/posidea/till/
 ```
 
 `FRONTEND_ORIGINS` has no repository name and no slash at the end. Then:
@@ -91,9 +98,9 @@ Turn on **Force HTTPS** and press **Reload**. `https://yourname.pythonanywhere.c
 
 ### 2. Till on GitHub Pages
 
-1. In `docs/config.js`, set `API_URL: "https://yourname.pythonanywhere.com"`. Commit and push.
-2. On GitHub: **Settings > Pages**, source **Deploy from a branch**, branch `main`, folder `/docs`. (The top folder also works: it forwards to the till.)
-3. After a minute or two the till is at `https://rokit12.github.io/posidea/`.
+1. In `till/config.js`, set `API_URL: "https://yourname.pythonanywhere.com"`. Commit and push.
+2. On GitHub: **Settings > Pages**, source **Deploy from a branch**, branch `main`, folder `/ (root)`.
+3. After a minute or two the website is at `https://rokit12.github.io/posidea/` and the till at `https://rokit12.github.io/posidea/till/`.
 
 ## Before you open for business
 
@@ -147,7 +154,7 @@ python manage.py shell -c "import sqlite3; from django.db import connection as c
 | "Could not reach the server" | Open the backend's `/api/health/` in a browser. If it answers, `FRONTEND_ORIGINS` does not match the till's address. Fix `.env` and reload the web app. |
 | Bad Request (400) on the backend | `ALLOWED_HOSTS` does not list the backend's address. |
 | The admin has no styling | Run `collectstatic` and reload the web app. |
-| "That address is not a till server" | `API_URL` in `docs/config.js` points to the wrong place. |
+| "That address is not a till server" | `API_URL` in `till/config.js` points to the wrong place. |
 
 ## What it does not do
 
@@ -156,4 +163,4 @@ python manage.py shell -c "import sqlite3; from django.db import connection as c
 - It does not read a scale directly: type the weight. USB barcode scanners that type like a keyboard work in the search box.
 - It does not send invoices to a tax authority.
 
-The Archivo font in `docs/fonts` is under the SIL Open Font License.
+The Archivo font in `till/fonts` is under the SIL Open Font License.
