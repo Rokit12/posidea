@@ -52,7 +52,7 @@ function loginScreen() {
       } catch (err) { error.textContent = err.message; error.hidden = false; }
       finally { button.disabled = false; }
     },
-  }, h("img", { src: "icon.svg", alt: "", width: 56, height: 56 }), h("h1", {}, "Sign in to the till"),
+  }, h("img", { src: "icon.svg", alt: "", width: 56, height: 56 }), h("h1", {}, "StopOver Chomazone"), h("p", {}, "Sign in to the till"),
   field("Username", user), field("Password", pass),
   !server.fixed && h("details", { open: !server.url || server.demo }, h("summary", {}, "Server address"), field("Address of your Django server", addr)),
   error, button,

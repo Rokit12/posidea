@@ -50,7 +50,7 @@ def valid_timezone(value):
 
 
 class Business(models.Model):
-    name = models.CharField(max_length=80, default="Restaurant & Pub")
+    name = models.CharField(max_length=80, default="StopOver Chomazone")
     address = models.CharField(max_length=160, blank=True)
     phone = models.CharField(max_length=40, blank=True)
     till_number = models.CharField(max_length=20, blank=True, default="3305783",

@@ -1,4 +1,4 @@
-# Restaurant and pub POS
+# StopOver Chomazone POS
 
 A till for a restaurant and pub, with a butchery counter and guest rooms. A department with nothing on sale does not show on the till.
 

@@ -21,7 +21,7 @@ const MENU = [
   ["butchery", "Poultry", [["Whole chicken", "each", 600, 450, 18, 5], ["Chicken wings", "kg", 550, 400, 11, 3]]],
   ["butchery", "Offal and sausages", [["Liver", "kg", 700, 520, 6, 2], ["Tripe", "kg", 400, 250, 2.5, 3], ["Beef sausages", "kg", 650, 450, 14, 4]]],
 ];
-const BUSINESS = { name: "Restaurant & Pub", address: "Demo", phone: "", till_number: "3305783", currency: "KSh", timezone: undefined, tax_name: "Tax", tax_rate: "0.00", rooms_taxable: true, receipt_footer: "Thank you, come again" };
+const BUSINESS = { name: "StopOver Chomazone", address: "Demo", phone: "", till_number: "3305783", currency: "KSh", timezone: undefined, tax_name: "Tax", tax_rate: "0.00", rooms_taxable: true, receipt_footer: "Thank you, come again" };
 
 const dayOf = (d) => { d = new Date(d); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 const today = () => dayOf(Date.now());
