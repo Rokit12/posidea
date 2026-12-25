@@ -15,9 +15,9 @@ GitHub Pages only serves plain files and cannot run Python, so Django needs its 
 
 The landing page is `index.html`. Put your phone, WhatsApp, location, map link and opening hours in `site/details.js`; anything left empty stays hidden. The dishes and rooms are listed in `index.html`.
 
-## Demo
+## Before a server is connected
 
-Until a backend address is set in `till/config.js`, the published till opens as a demo with sample data. Use "View as" at the top to see what each role can do. Demo data lives only in the visitor's browser and never reaches a server. **Do not trade on the demo.** Setting `API_URL` turns it off and shows the sign-in page.
+Until a backend address is set in `till/config.js`, the till opens without a sign-in, filled with sample items and sales. "View as" in the account menu shows what each role can do. Everything is saved only in the browser in use: it is not shared between devices, has no passwords, and is lost if the browser's data is cleared. **Do not keep real sales this way.** Setting `API_URL` switches to the real server and the sign-in page.
 
 ## Try it on your own computer
 

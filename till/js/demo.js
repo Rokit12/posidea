@@ -21,7 +21,7 @@ const MENU = [
   ["butchery", "Poultry", [["Whole chicken", "each", 600, 450, 18, 5], ["Chicken wings", "kg", 550, 400, 11, 3]]],
   ["butchery", "Offal and sausages", [["Liver", "kg", 700, 520, 6, 2], ["Tripe", "kg", 400, 250, 2.5, 3], ["Beef sausages", "kg", 650, 450, 14, 4]]],
 ];
-const BUSINESS = { name: "StopOver Chomazone", address: "Demo", phone: "", till_number: "3305783", currency: "KSh", timezone: undefined, tax_name: "Tax", tax_rate: "0.00", rooms_taxable: true, receipt_footer: "Thank you, come again" };
+const BUSINESS = { name: "StopOver Chomazone", address: "", phone: "", till_number: "3305783", currency: "KSh", timezone: undefined, tax_name: "Tax", tax_rate: "0.00", rooms_taxable: true, receipt_footer: "Thank you, come again" };
 
 const dayOf = (d) => { d = new Date(d); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
 const today = () => dayOf(Date.now());
@@ -77,7 +77,7 @@ function load() {
   try { db = JSON.parse(localStorage.getItem(KEY)); } catch { db = null; }
   if (!db?.products) seed();
 }
-function save() { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch { /* Private mode: the demo lasts until the page closes. */ } }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch { /* Private mode: the data lasts until the page closes. */ } }
 export function setRole(role) { load(); db.role = role; save(); }
 export function resetDemo() { localStorage.removeItem(KEY); db = null; }
 
@@ -317,7 +317,7 @@ function route(path, d, method) {
   }
   if (a === "stays") { need("manage_rooms", "manage rooms"); if (!b) return stayOut(book(d), true); const s = find(db.stays, n, "That booking was not found."); return stayOut(c ? stayAction(s, c, d) : s, true); }
   if (a === "reports") { need("view_reports", "see reports"); return report(q.get("from"), q.get("to")); }
-  fail("This part needs your own server. It is not in the demo.");
+  fail("This part needs your own server. Connect it from the account menu.");
 }
 
 export function handle(path, data, method) {
