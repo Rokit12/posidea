@@ -109,3 +109,7 @@ dialog > header { display: flex; align-items: center; gap: 12px; padding: 14px 2
   .receipt { width: 72mm; max-width: 100%; font-size: 12px; } .receipt h1 { font-size: 17px; text-align: center; } .receipt > p { text-align: center; } .receipt .sub { text-align: left; } .receipt .r { display: flex; justify-content: space-between; gap: 8px; } .receipt .big { font-size: 17px; font-weight: 800; } .receipt hr { border: 0; border-top: 1px dashed #000; } .receipt .till-number { margin-top: 8px; font-size: 14px; } .receipt .foot, .receipt .stamp { margin-top: 10px; font-weight: 600; }
 }
 @media (prefers-reduced-motion: no-preference) { dialog[open] { animation: rise .14s ease-out; } @keyframes rise { from { transform: translateY(10px); } } }
+
+/* Admin */
+.pricebox { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; } .pricebox .price { width: 104px; text-align: right; font-weight: 700; } .tip { margin: -6px 0 12px; color: var(--soft); } .page-admin .scroll + h2 { margin-top: 32px; } dialog details .pair { margin: 8px 0 14px; } dialog ul { margin: 0; padding-left: 20px; }
+@media (max-width: 560px) { .products :is(th, td):nth-child(2), .products .pricebox small { display: none; } .products :is(th, td) { padding: 8px 6px; } .pricebox { gap: 4px; } .pricebox .price { width: 78px; padding: 0 8px; } }

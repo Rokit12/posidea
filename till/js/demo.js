@@ -231,10 +231,14 @@ function adjust(d) {
 }
 function saveProduct(p, d) {
   if (d.code && db.products.some((x) => x !== p && x.code === d.code)) fail("Another product already uses that code.");
+  const { opening_stock: opening, ...given } = d;
+  if (p) d = { ...p, ...given }; else d = { code: "", track_stock: false, taxable: true, active: true, ...given };
   const next = { ...d, name: words(d.name, "Name"), price: num(d.price, "Price").toFixed(2), cost: num(d.cost || 0, "Cost").toFixed(2), low_stock: num(d.low_stock || 0, "Low stock level") };
   if (p && next.unit !== p.unit && (p.stock || db.orders.some((o) => o.items.some((i) => i.product === p.id)))) fail("This product has already been sold or stocked, so its unit cannot change. Add a new product instead.");
   if (p) return Object.assign(p, next);
-  p = { id: id(), stock: 0, ...next }; db.products.push(p); return p;
+  p = { id: id(), stock: 0, ...next }; db.products.push(p);
+  moveStock(p, round6(num(opening || 0, "Stock now")), "Stock count", null, "Opening stock");
+  return p;
 }
 
 // --- Answers, in the same shape as the Django API ---------------------------------------

@@ -135,6 +135,15 @@ Changes apply immediately to what the server allows. Staff see changed buttons a
 
 A person needs *Can sign in to this admin site* ticked to open the admin at all. Managers cannot give out a right they do not hold, and cannot change the owner's account. The server checks every right, so hiding a button is never the only protection.
 
+## Products and prices
+
+Anyone with the right "Add products and change prices" can do this in two places:
+
+- **Admin page in the till:** add a product, type a new price straight into the list, or take an item off sale. "Download price list" gives a spreadsheet file; change it in Excel or Google Sheets, save it as CSV, and "Upload price list" shows what will change before saving.
+- **Django admin, Products:** the same, with prices editable in the list.
+
+A saved bill keeps the price it had when the item was added. New prices apply from the next item.
+
 ## Looking after it
 
 **Back up every day.** Everything is in one file, `backend/db.sqlite3`. To make a safe copy while the till is in use, then download the copy:

@@ -90,7 +90,7 @@ export async function roomsView() {
         : h("button", { type: "button", onclick: setStatus(r, "ready", `Room ${r.number} is ready`) }, "Mark ready")));
   };
   return [h("div.head", {}, h("h1", {}, "Rooms"), rooms.length > 0 && h("button.primary", { type: "button", onclick: () => book() }, "New booking")),
-    rooms.length ? h("ul.keys", {}, rooms.map(key)) : h("p.empty", {}, "No rooms yet. Add them under Products."),
+    rooms.length ? h("ul.keys", {}, rooms.map(key)) : h("p.empty", {}, "No rooms yet. Add them under Admin."),
     h("h2", {}, "Bookings"),
     table(["Guest", "Room", "Arrives", "Leaves", "#Paid", ""], reserved.map((s) => [s.guest, s.room_number, dateText(s.arrive), dateText(s.depart), cash(s.bill.paid), h("button", { type: "button", onclick: (e) => busy(e.target, () => open(s.id)) }, "Open")]), "No bookings ahead."),
     h("h2", {}, "Recently checked out"),

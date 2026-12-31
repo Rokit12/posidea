@@ -30,49 +30,7 @@ export async function stockView() {
     table(["Product", "Department", "#In stock", "#Value", ""], list.map((p) => [p.name, DEPARTMENTS[cat[p.category].department],
       h("span", { class: low(p) ? "low" : "" }, qty(p.stock, p.unit), low(p) && h("small.block", {}, "Running low")), cash(Math.max(0, p.stock) * p.cost),
       h("div.row", {}, ["receive", "waste", "count"].map((k) => h("button", { type: "button", onclick: () => change(p, k) }, KINDS[k][0])), h("button.quiet", { type: "button", onclick: (e) => busy(e.target, () => history(p)) }, "History"))]),
-    "No product tracks stock yet. Turn it on for a product under Products.")];
-}
-
-// --- Products --------------------------------------------------------------------
-let find = "";
-export async function productsView() {
-  const [, rooms] = await Promise.all([loadCatalog(), can("manage_rooms") ? api("rooms/") : null]);
-  const cat = names(), box = h("div");
-  function edit(p) {
-    const cats = state.catalog.categories;
-    if (!cats.length) return toast("Add a category first.", true);
-    const f = {
-      name: input({ value: p?.name || "", required: true, maxLength: 80 }), category: select(cats.map((c) => [c.id, `${DEPARTMENTS[c.department]}: ${c.name}`]), p?.category),
-      unit: select([["each", "Each"], ["kg", "Kilogram"]], p?.unit || "each"), price: amount({ value: p?.price ?? "", required: true }), cost: amount({ value: p?.cost ?? "0" }), code: input({ value: p?.code || "", maxLength: 40 }),
-      low_stock: amount({ value: p ? Number(p.low_stock) : 0 }),
-      track_stock: input({ type: "checkbox", checked: p ? p.track_stock : true }), taxable: input({ type: "checkbox", checked: p ? p.taxable : true }), active: input({ type: "checkbox", checked: p ? p.active : true }),
-    };
-    formDialog(p ? "Edit product" : "Add product", [field("Name", f.name), h("div.pair", {}, field("Category", f.category), field("Sold by", f.unit)),
-      h("div.pair", {}, field("Price", f.price, `Includes ${state.me.business.tax_name.toLowerCase()}`), field("Cost", f.cost)), h("div.pair", {}, field("Code or barcode", f.code), field("Warn when stock falls to", f.low_stock)),
-      field("Track stock", f.track_stock), field("Taxed", f.taxable), field("On sale", f.active)], p ? "Save product" : "Add product", async () => {
-      const data = Object.fromEntries(Object.entries(f).map(([k, el]) => [k, el.type === "checkbox" ? el.checked : el.value]));
-      data.category = Number(data.category);
-      await api(p ? `products/${p.id}/` : "products/", data, p ? "PATCH" : "POST");
-      toast(p ? "Product saved" : "Product added"); go("products");
-    });
-  }
-  function addCategory() {
-    const name = input({ required: true, maxLength: 60 }), dept = select([["restaurant", "Restaurant"], ["pub", "Pub"], ["butchery", "Butchery"]]);
-    formDialog("Add category", [field("Name", name), field("Department", dept)], "Add category", async () => { await api("categories/", { name: name.value, department: dept.value }); toast("Category added"); go("products"); });
-  }
-  function editRoom(r) {
-    const number = input({ value: r?.number || "", required: true }), kind = input({ value: r?.kind || "Standard", required: true }), rate = amount({ value: r?.rate ?? "", required: true });
-    formDialog(r ? `Edit room ${r.number}` : "Add room", [field("Room number or name", number), field("Type", kind), field("Rate per night", rate, "Guests already booked keep their old rate")], r ? "Save room" : "Add room", async () => {
-      await api(r ? `rooms/${r.id}/` : "rooms/", { number: number.value, kind: kind.value, rate: rate.value }, r ? "PATCH" : "POST"); toast(r ? "Room saved" : "Room added"); go("products");
-    });
-  }
-  const paint = () => box.replaceChildren(table(["Product", "Category", "#Price", "#Cost", "Status", ""], state.catalog.products.filter((p) => (p.name + p.code).toLowerCase().includes(find.toLowerCase())).map((p) => [p.name, `${DEPARTMENTS[cat[p.category].department]}: ${cat[p.category].name}`,
-    cash(p.price) + (p.unit === "kg" ? " a kilo" : ""), cash(p.cost), p.active ? "On sale" : "Not on sale", h("button", { type: "button", onclick: () => edit(p) }, "Edit")]), "No products found."));
-  paint();
-  return [h("div.head", {}, h("h1", {}, "Products"), input({ type: "search", placeholder: "Search products", "aria-label": "Search products", value: find, oninput: (e) => { find = e.target.value; paint(); } }),
-    h("button", { type: "button", onclick: addCategory }, "Add category"), h("button.primary", { type: "button", onclick: () => edit() }, "Add product")), box,
-  rooms && [h("div.head", {}, h("h2", {}, "Rooms and rates"), h("button", { type: "button", onclick: () => editRoom() }, "Add room")),
-    table(["Room", "Type", "#Rate per night", ""], rooms.rooms.map((r) => [r.number, r.kind, cash(r.rate), h("button", { type: "button", onclick: () => editRoom(r) }, "Edit")]), "No rooms yet.")]].flat().filter(Boolean);
+    "No product tracks stock yet. Turn it on for a product under Admin.")];
 }
 
 // --- Cash shifts -------------------------------------------------------------------

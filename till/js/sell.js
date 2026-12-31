@@ -209,7 +209,7 @@ export async function sellView() {
       : names[p.category].department === department && (!category || p.category === category)));
     wall.className = "wall " + (department || "");
     if (!depts.length) return wall.replaceChildren(h("p.empty", {}, "Open a saved bill from Bills to take its payment."));
-    if (!show.length) return wall.replaceChildren(h("p.empty", {}, words ? `Nothing matches "${search}".` : "Nothing on sale here yet. Add products under Products."));
+    if (!show.length) return wall.replaceChildren(h("p.empty", {}, words ? `Nothing matches "${search}".` : "Nothing on sale here yet. Add products under Admin."));
     wall.replaceChildren(...show.map((p) => {
       const left = p.track_stock ? Number(p.stock) - inBill(p.id) : null;
       return h("button.tile", { type: "button", class: names[p.category].department, onclick: () => add(p) },

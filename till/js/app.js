@@ -3,7 +3,8 @@ import { field, formDialog, h, input, select, setBusiness, toast } from "./ui.js
 import { sellView, clearCart } from "./sell.js";
 import { billsView } from "./bills.js";
 import { roomsView } from "./rooms.js";
-import { cashView, productsView, reportsView, stockView } from "./office.js";
+import { adminView } from "./admin.js";
+import { cashView, reportsView, stockView } from "./office.js";
 
 export const state = { me: null, catalog: { categories: [], products: [] } };
 export const can = (...rights) => rights.some((r) => state.me.rights.includes(r));
@@ -16,9 +17,9 @@ const PAGES = [
   ["bills", "Bills", billsView, ["sell_restaurant", "sell_pub", "sell_butchery", "take_payment", "view_all_sales"]],
   ["rooms", "Rooms", roomsView, ["manage_rooms"]],
   ["stock", "Stock", stockView, ["manage_stock"]],
-  ["products", "Products", productsView, ["manage_products"]],
   ["cash", "Cash", cashView, ["take_payment", "view_reports"]],
   ["reports", "Reports", reportsView, ["view_reports"]],
+  ["admin", "Admin", adminView, ["manage_products"]],
 ];
 
 const app = document.getElementById("app");
@@ -95,6 +96,7 @@ async function draw() {
           !server.demo && h("button", { type: "button", onclick: account }, "Change password"),
           extra || h("button", { type: "button", onclick: signOut }, "Sign out")))),
     main));
+  app.querySelector("[aria-current]")?.scrollIntoView({ block: "nearest", inline: "center" });
   if (!page) { main.replaceChildren(h("p.empty", {}, "Your account has no rights yet. Ask a manager to give you a role in the admin site.")); return; }
   try {
     const content = await page[2]();

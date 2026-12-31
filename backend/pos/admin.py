@@ -12,6 +12,7 @@ from django.http import HttpResponseRedirect
 from django.urls import reverse
 from django.utils.html import format_html_join
 
+from . import services
 from .models import (RIGHTS, Business, CashMove, Category, Order, OrderItem, Payment, Product, Role, Room, Shift, Staff,
                      Stay, StockMove)
 
@@ -184,14 +185,30 @@ class CategoryAdmin(RightsMixin, admin.ModelAdmin):
     list_filter = ("department",)
 
 
+class ProductForm(forms.ModelForm):
+    opening_stock = forms.DecimalField(label="Stock now", required=False, min_value=0, max_digits=12, decimal_places=3,
+                                       help_text="How many, or how many kilos, you have now. Only used when Track stock is ticked.")
+
+
 @admin.register(Product)
 class ProductAdmin(RightsMixin, admin.ModelAdmin):
     rights = ("manage_products",)
     can_delete = False
-    list_display = ("name", "category", "unit", "price", "stock", "active")
+    form = ProductForm
+    list_display = ("name", "category", "unit", "price", "cost", "stock_now", "active")
+    list_editable = ("price", "cost", "active")  # Prices can be changed straight in the list.
+    list_per_page = 200
     list_filter = ("active", "category__department", "category")
     search_fields = ("name", "code")
     readonly_fields = ("stock",)
+
+    @admin.display(description="stock", ordering="stock")
+    def stock_now(self, obj):
+        return services.show_qty(obj, obj.stock) if obj.track_stock else "Not tracked"
+
+    def get_fields(self, request, obj=None):
+        fields = ["name", "category", "unit", "price", "cost", "active", "taxable", "code", "track_stock"]
+        return fields + (["stock", "low_stock"] if obj else ["opening_stock", "low_stock"])
 
     def get_readonly_fields(self, request, obj=None):
         return ("stock", "unit") if obj else ("stock",)
@@ -199,6 +216,7 @@ class ProductAdmin(RightsMixin, admin.ModelAdmin):
     def save_model(self, request, obj, form, change):
         if not change:
             obj.save()
+            services.set_opening_stock(request.user, obj, form.cleaned_data.get("opening_stock") or 0)
         elif form.changed_data:
             # Save only what was edited, so a sale made meanwhile keeps its stock change.
             obj.save(update_fields=form.changed_data)

@@ -221,6 +221,14 @@ class StockTests(Base):
         self.assertEqual(StockMove.objects.count(), 3)
         self.post(self.api("cashier"), url, {"product": pk, "kind": "receive", "qty": 1}, 403)
 
+    def test_opening_stock_from_the_till(self):
+        m, new = self.api("manager"), {"name": "Ribs", "category": self.beef.category_id, "unit": "kg", "price": 850}
+        p = self.post(m, "/api/products/", {**new, "track_stock": True, "opening_stock": "8.5"})
+        self.assertEqual(p["stock"], D("8.5"))
+        self.post(m, "/api/products/", {**new, "track_stock": True, "opening_stock": "-1"}, 400)
+        self.assertEqual(self.post(m, "/api/products/", {**new, "opening_stock": "8"})["stock"], 0)
+        self.assertEqual(self.post(m, f"/api/products/{p['id']}/", {"price": "900"}, method="patch")["price"], 900)
+
     def test_products(self):
         m = self.api("manager")
         p = self.post(m, "/api/products/", {"name": "Oxtail", "category": self.beef.category_id, "unit": "kg", "price": 13, "code": "77"})
@@ -352,6 +360,25 @@ class AdminTests(Base):
         self.assertEqual(self.client.post(f"/admin/pos/role/{manager.pk}/change/", {"name": "x"}).status_code, 403)
         self.assertEqual(self.client.get(f"/admin/pos/role/{waiter.pk}/change/").status_code, 200)
         self.assertEqual(self.client.post(f"/admin/pos/staff/{self.owner.pk}/delete/", {"post": "yes"}).status_code, 403)
+
+    def test_add_product_with_price_and_stock(self):
+        self.sign_in("manager")
+        data = {"name": "Mbuzi choma", "category": self.beef.category_id, "unit": "kg", "price": "1000", "cost": "720", "active": "on",
+                "track_stock": "on", "opening_stock": "12.5", "low_stock": "2", "code": ""}
+        self.assertEqual(self.client.post("/admin/pos/product/add/", data).status_code, 302)
+        p = Product.objects.get(name="Mbuzi choma")
+        self.assertEqual((p.price, p.stock, p.moves.get().note), (1000, D("12.5"), "Opening stock"))
+        page = self.client.get("/admin/")
+        self.assertContains(page, "Add a product")
+
+    def test_change_prices_in_the_list(self):
+        self.sign_in("manager")
+        url = f"/admin/pos/product/?q=soda"
+        form = {"form-TOTAL_FORMS": 1, "form-INITIAL_FORMS": 1, "form-0-id": self.soda.pk, "form-0-price": "95", "form-0-cost": "50",
+                "form-0-active": "on", "_save": "Save"}
+        self.assertEqual(self.client.post(url, form).status_code, 302)
+        self.soda.refresh_from_db()
+        self.assertEqual((self.soda.price, self.soda.stock), (95, 48))
 
     def test_product_edit_keeps_stock(self):
         self.sign_in("manager")

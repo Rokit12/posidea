@@ -166,6 +166,12 @@ def shift_stock(product, change, kind, user, order=None, note="", force=False):
                              user=user, order=order, note=note)
 
 
+def set_opening_stock(user, product, qty):
+    """What is on the shelf when a product is first added."""
+    if qty and product.track_stock:
+        shift_stock(product, qty, "count", user, note="Opening stock")
+
+
 @transaction.atomic
 def adjust_stock(user, product_id, kind, qty, note, cost=None):
     product = Product.objects.select_for_update().filter(pk=ident(product_id)).first()

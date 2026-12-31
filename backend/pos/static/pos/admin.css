@@ -9,3 +9,10 @@ form .aligned div:has(> div > label > input[type="checkbox"]) > div { padding: 5
 form .aligned [id^="id_permissions"] label, form .aligned [id^="id_user_permissions"] label, form .aligned [id^="id_groups"] label {
   width: auto; min-width: 0; float: none; font-weight: 400; font-size: 14px; color: var(--body-fg); display: inline-flex; gap: 8px; align-items: center; padding: 0;
 }
+
+/* Shortcuts on the first page */
+.pos-quick { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 26px; padding: 0; }
+.pos-quick li { list-style: none; }
+.pos-quick a { display: block; padding: 13px 18px; border-radius: 4px; background: #14513f; color: #fff; font-size: 15px; font-weight: 600; text-decoration: none; }
+.pos-quick a:hover, .pos-quick a:focus { background: #0e3c2f; color: #fff; }
+#changelist input[name$="-price"], #changelist input[name$="-cost"] { width: 7em; }

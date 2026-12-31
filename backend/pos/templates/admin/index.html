@@ -1,0 +1,16 @@
+{% extends "admin/index.html" %}
+{% block content %}
+<ul class="pos-quick">
+  {% if perms.pos.manage_products %}
+  <li><a href="{% url 'admin:pos_product_add' %}">Add a product</a></li>
+  <li><a href="{% url 'admin:pos_product_changelist' %}">Products and prices</a></li>
+  <li><a href="{% url 'admin:pos_category_add' %}">Add a category</a></li>
+  {% endif %}
+  {% if perms.pos.manage_staff %}
+  <li><a href="{% url 'admin:pos_staff_add' %}">Add a staff member</a></li>
+  <li><a href="{% url 'admin:pos_role_changelist' %}">Roles and rights</a></li>
+  {% endif %}
+  {% if perms.pos.manage_settings %}<li><a href="{% url 'admin:pos_business_changelist' %}">Business settings</a></li>{% endif %}
+</ul>
+{{ block.super }}
+{% endblock %}

@@ -4,6 +4,7 @@ from functools import wraps
 
 from django.contrib.auth import authenticate, password_validation
 from django.core.exceptions import ValidationError as FormError
+from django.db import transaction
 from django.db.models import Count, F, Q, Sum
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
@@ -191,6 +192,7 @@ def category_save(request, pk=None):
 
 @api_view(["POST", "PATCH"])
 @needs("manage_products")
+@transaction.atomic
 def product_save(request, pk=None):
     data = body(request)
     p = get_object_or_404(Product, pk=pk) if pk else Product()
@@ -222,6 +224,7 @@ def product_save(request, pk=None):
                               "track_stock", "active"])
     else:
         p.save()
+        s.set_opening_stock(request.user, p, s.number(data.get("opening_stock") or 0, "Stock now", s.MICRO))
     return Response(product_data(p, True))
 
 
