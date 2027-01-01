@@ -1,6 +1,7 @@
 import { api } from "./api.js";
 import { can, go, loadCatalog, refreshMe, state } from "./app.js";
-import { amount, busy, cash, cents, choices, DEPARTMENTS, dialog, field, formDialog, h, input, keypad, lineCents, METHODS, money, plain, printNode, qty, receipt, toast } from "./ui.js";
+import { fullReceipt, qrCode, receiptLink } from "./receipt-link.js";
+import { amount, busy, cash, cents, choices, DEPARTMENTS, dialog, field, formDialog, h, input, keypad, lineCents, METHODS, money, plain, printNode, qty, toast } from "./ui.js";
 
 const KEY = "pos-bill";
 const blank = () => ({ uuid: crypto.randomUUID(), table: "", discount: 0, items: [] });
@@ -86,7 +87,8 @@ export function payDialog(title, due, send, { rooms, label = "Take payment" } = 
 function doneDialog(o, change) {
   const d = dialog(o.status === "room" ? "Charged to room" : "Paid",
     h("p.due", {}, o.status === "room" ? o.guest : change > 0 ? ["Give change ", h("strong", {}, money(change))] : ["Total ", h("strong", {}, cash(o.total))]),
-    h("div.actions", {}, h("button", { type: "button", onclick: () => printNode(receipt(o, state.me.business)) }, "Print receipt"),
+    h("div.scan", {}, qrCode(receiptLink(o)), h("p", {}, "Let the customer scan this to get the receipt on their phone.")),
+    h("div.actions", {}, h("button", { type: "button", onclick: () => printNode(fullReceipt(o, state.me.business)) }, "Print receipt"),
       h("button.primary", { type: "button", onclick: () => d.close() }, "New sale")));
 }
 
@@ -242,7 +244,7 @@ export async function sellView() {
           h("div.total", {}, h("span", {}, "Total"), h("strong", {}, money(total()))))),
       h("div.till", {},
         can("give_discount") && h("button", { type: "button", disabled: !count, onclick: discountDialog }, "Discount"),
-        cart.id && h("button", { type: "button", disabled: !count, onclick: (e) => busy(e.target, async () => { const o = await send("hold"); printNode(receipt(o, state.me.business)); }) }, "Save and print"),
+        cart.id && h("button", { type: "button", disabled: !count, onclick: (e) => busy(e.target, async () => { const o = await send("hold"); printNode(fullReceipt(o, state.me.business)); }) }, "Save and print"),
         h("button", { type: "button", disabled: !count, class: can("take_payment") ? "" : "primary", onclick: (e) => busy(e.target, async () => { const o = await send("hold"); toast(`Bill ${o.id} saved`); }) }, "Save bill"),
         can("take_payment") && h("button.primary", { type: "button", disabled: !count, onclick: (e) => busy(e.target, pay) }, `Pay ${money(total())}`)));
   }

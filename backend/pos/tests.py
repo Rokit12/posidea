@@ -222,6 +222,19 @@ class StockTests(Base):
         self.assertEqual(StockMove.objects.count(), 3)
         self.post(self.api("cashier"), url, {"product": pk, "kind": "receive", "qty": 1}, 403)
 
+    def test_receipt_by_qr(self):
+        c, anyone = self.cashier("manager"), APIClient()
+        bill = self.bill((self.soda, 2), action="pay", table="T1", payments=[{"method": "mobile", "amount": 5, "reference": "QWE123"}])
+        o = self.post(c, "/api/orders/", bill)
+        r = anyone.get(f"/api/receipt/{o['uuid']}/")
+        self.assertEqual((r.status_code, r.data["order"]["total"], r.data["business"]["till_number"]), (200, 5, "3305783"))
+        self.assertNotIn("QWE123", r.content.decode())
+        self.assertEqual(anyone.get(f"/api/receipt/{uuid.uuid4()}/").status_code, 404)
+        waiting = self.post(c, "/api/orders/", self.bill((self.soda, 1)))
+        self.assertEqual(anyone.get(f"/api/receipt/{waiting['uuid']}/").status_code, 404)  # not paid yet
+        self.post(c, f"/api/orders/{o['id']}/void/", {"reason": "Wrong", "restock": True})
+        self.assertEqual(anyone.get(f"/api/receipt/{o['uuid']}/").data["order"]["status"], "void")
+
     def test_public_menu(self):
         anyone = APIClient()
         r = anyone.get("/api/menu/", HTTP_ORIGIN="http://localhost:8080")

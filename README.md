@@ -193,3 +193,13 @@ python manage.py shell -c "import sqlite3; from django.db import connection as c
 - It does not send invoices to a tax authority.
 
 The Archivo font in `till/fonts` is under the SIL Open Font License.
+
+
+## Receipt QR codes
+
+After a payment the till shows a QR code, and the printed receipt carries the same one. Scanning it opens `receipt/` on the customer's phone.
+
+- **With a server**, the code holds the bill's long random number and the page reads the receipt from Django, so a voided bill shows as void.
+- **Without one**, the code itself carries the receipt. It works on any phone, but it is only a copy: someone could alter such a link, so check your own records before giving a refund.
+
+The QR code generator in `till/js/vendor` is by Kazuhiko Arase, under the MIT licence.

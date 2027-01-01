@@ -104,9 +104,10 @@ dialog > header { display: flex; align-items: center; gap: 12px; padding: 14px 2
   .peek { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 60px; border: 0; border-radius: 0; background: var(--ink); color: #fff; padding: 0 18px; } .peek:active { background: var(--green-d); }
   .bar { flex-wrap: wrap; } .bar .choices { flex: 1 0 100%; } .bar input { flex: 1 0 100%; } .wall { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
 }
+.scan { display: grid; justify-items: center; gap: 8px; text-align: center; } .scan .qr { width: min(260px, 70vw); background: #fff; } .qrbox summary { min-height: 44px; display: flex; align-items: center; font-weight: 600; color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
 @media print {
   @page { margin: 4mm; } html { background: #fff; color: #000; } #app, #toasts, dialog { display: none !important; } #print { display: block; }
-  .receipt { width: 72mm; max-width: 100%; font-size: 12px; } .receipt h1 { font-size: 17px; text-align: center; } .receipt > p { text-align: center; } .receipt .sub { text-align: left; } .receipt .r { display: flex; justify-content: space-between; gap: 8px; } .receipt .big { font-size: 17px; font-weight: 800; } .receipt hr { border: 0; border-top: 1px dashed #000; } .receipt .till-number { margin-top: 8px; font-size: 14px; } .receipt .foot, .receipt .stamp { margin-top: 10px; font-weight: 600; }
+  .receipt { width: 72mm; max-width: 100%; font-size: 12px; } .receipt h1 { font-size: 17px; text-align: center; } .receipt > p { text-align: center; } .receipt .sub { text-align: left; } .receipt .r { display: flex; justify-content: space-between; gap: 8px; } .receipt .big { font-size: 17px; font-weight: 800; } .receipt hr { border: 0; border-top: 1px dashed #000; } .receipt .till-number { margin-top: 8px; font-size: 14px; } .receipt .scan { margin-top: 10px; break-inside: avoid; gap: 2px; } .receipt .scan .qr { width: 50mm; } .receipt .foot, .receipt .stamp { margin-top: 10px; font-weight: 600; }
 }
 @media (prefers-reduced-motion: no-preference) { dialog[open] { animation: rise .14s ease-out; } @keyframes rise { from { transform: translateY(10px); } } }
 

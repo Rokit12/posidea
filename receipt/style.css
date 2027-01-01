@@ -1,0 +1,15 @@
+@font-face { font-family: Archivo; src: url(../till/fonts/archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100dvh; background: #14513f; color: #17302a; font: 1rem/1.45 Archivo, system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+main { width: min(430px, 100%); margin: 0 auto; padding: 24px 16px 40px; display: grid; gap: 18px; }
+p, h1 { margin: 0; }
+.wait, .problem { padding: 28px 22px; background: #fff; }
+.problem { display: grid; gap: 10px; } .problem h1 { font-size: 1.5rem; line-height: 1.15; }
+.receipt { padding: 26px 22px 34px; background: #fff; --z: 8px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--z)), 95% 100%, 90% calc(100% - var(--z)), 85% 100%, 80% calc(100% - var(--z)), 75% 100%, 70% calc(100% - var(--z)), 65% 100%, 60% calc(100% - var(--z)), 55% 100%, 50% calc(100% - var(--z)), 45% 100%, 40% calc(100% - var(--z)), 35% 100%, 30% calc(100% - var(--z)), 25% 100%, 20% calc(100% - var(--z)), 15% 100%, 10% calc(100% - var(--z)), 5% 100%, 0 calc(100% - var(--z))); }
+.receipt h1 { font-size: 1.65rem; font-weight: 850; line-height: 1.1; text-align: center; } .receipt > p { text-align: center; } .receipt > h1 ~ .r:first-of-type { margin-top: 14px; }
+.r { display: flex; justify-content: space-between; gap: 16px; padding: 3px 0; } .r span:last-child { white-space: nowrap; }
+.receipt .sub { text-align: left; color: #546a64; font-size: .9rem; padding-bottom: 5px; } .receipt hr { border: 0; border-top: 1px dashed #7e938d; margin: 12px 0; }
+.big { font-size: 1.5rem; font-weight: 850; padding: 4px 0; } .till-number { margin-top: 14px; } .stamp { margin-top: 14px; font-weight: 700; font-size: 1.15rem; color: #a3262f; } .foot { margin-top: 12px; font-weight: 600; }
+.do { display: flex; flex-wrap: wrap; gap: 10px; } .do > * { flex: 1 1 160px; display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 16px; border: 2px solid #fff; border-radius: 4px; background: none; color: #fff; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; } .do button { background: #f8c62c; border-color: #f8c62c; color: #17302a; }
+.small { color: #fff; font-size: .9rem; text-align: center; } :focus-visible { outline: 3px solid #f8c62c; outline-offset: 3px; }
+@media print { body { background: #fff; } .do, .small { display: none; } main { padding: 0; } .receipt { clip-path: none; } }

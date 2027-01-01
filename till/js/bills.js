@@ -1,7 +1,8 @@
 import { api } from "./api.js";
 import { can, state } from "./app.js";
 import { cartInUse, needShift, openBill } from "./sell.js";
-import { cash, choices, dialog, field, formDialog, h, input, printNode, qty, receipt, table, toast, when } from "./ui.js";
+import { fullReceipt, hasLink, qrCode, receiptLink } from "./receipt-link.js";
+import { cash, choices, dialog, field, formDialog, h, input, printNode, qty, table, toast, when } from "./ui.js";
 
 const STATUS = { open: "Open", paid: "Paid", room: "Charged to room", void: "Void" };
 let tab = "open", date = null;
@@ -26,9 +27,10 @@ export async function billsView() {
       o.void_reason && h("p", {}, `Reason: ${o.void_reason}`),
       table(["Item", "#Quantity", "#Amount"], o.items.map((i) => [h("span", {}, i.name, i.note && h("small.block", {}, i.note)), qty(i.qty, i.unit), cash(i.amount)]), ""),
       Number(o.discount) > 0 && h("p.right", {}, `Discount ${cash(o.discount)}`), h("p.due", {}, "Total ", h("strong", {}, cash(o.total))),
+      hasLink(o) && h("details.qrbox", {}, h("summary", {}, "Receipt QR code for the customer"), h("div.scan", {}, qrCode(receiptLink(o)))),
       h("div.actions", {},
         o.status !== "void" && can("void_sale") && h("button.danger", { type: "button", onclick: () => { d.close(); voidBill(o); } }, "Void bill"),
-        h("button", { type: "button", onclick: () => printNode(receipt(o, state.me.business)) }, "Print"),
+        h("button", { type: "button", onclick: () => printNode(fullReceipt(o, state.me.business)) }, "Print"),
         o.status === "open" && h("button.primary", { type: "button", onclick: () => {
           if (cartInUse()) return toast("Save or clear the bill you have on Sell first.", true);
           d.close(); openBill(o);

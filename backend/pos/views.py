@@ -135,6 +135,28 @@ def public_menu(request):
     return response
 
 
+@api_view(["GET"])
+@authentication_classes([])
+@permission_classes([AllowAny])
+def public_receipt(request, key):
+    """The receipt behind the QR code. The bill's random number is the only way in.
+    Leaves out guest names, notes and payment references."""
+    o = get_object_or_404(order_query(Order.objects.exclude(status="open")), uuid=key)
+    b = Business.load()
+    response = Response({
+        "order": {"id": o.pk, "status": o.status, "table": o.table, "staff": person(o.staff), "closed_at": o.closed_at or o.created_at,
+                  "subtotal": o.subtotal, "discount": o.discount, "tax": o.tax, "total": o.total,
+                  "items": [{"name": "Room" if i.department == "rooms" else i.name, "unit": i.unit, "price": i.price, "qty": i.qty,
+                             "amount": i.amount} for i in o.items.all()],
+                  "payments": [{"method": p.method, "amount": p.amount, "tendered": p.tendered, "reference": ""}
+                               for p in o.payments.all() if p.amount > 0]},
+        "business": {k: getattr(b, k) for k in ("name", "address", "phone", "currency", "timezone", "tax_name", "till_number",
+                                               "receipt_footer")},
+    })
+    response["Cache-Control"] = "no-store"
+    return response
+
+
 class LoginThrottle(ScopedRateThrottle):
     def allow_request(self, request, view):
         view.throttle_scope = "login"
