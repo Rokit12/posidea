@@ -22,7 +22,9 @@ Costs and stock levels are never sent to the website.
 
 ## Before a server is connected
 
-Until a backend address is set in `till/config.js`, the till opens without a sign-in, filled with sample items and sales. "View as" in the account menu shows what each role can do. Everything is saved only in the browser in use: it is not shared between devices, has no passwords, and is lost if the browser's data is cleared. **Do not keep real sales this way.** Setting `API_URL` switches to the real server and the sign-in page.
+Until a backend address is set in `till/config.js`, each device keeps its own data. The first time the till opens, the owner creates a sign-in, and can then add staff with roles under **Admin > Staff and rights**. `/admin/` opens the same sign-in.
+
+These sign-ins keep people out of a shared till, but the data sits unprotected in that browser: it is not shared between devices and is lost if the browser's data is cleared. **Do not keep real sales this way.** Setting `API_URL` switches to the real server, where accounts are made in Django.
 
 ## Try it on your own computer
 
@@ -56,7 +58,20 @@ The same username and password work in both.
 
 ### 1. Backend on PythonAnywhere
 
-In a Bash console there:
+**The quick way**
+
+1. Make an account at pythonanywhere.com. Your username becomes part of the address.
+2. **Account > API token > Create a new API token.** Keep it secret.
+3. Open a new **Bash** console and run:
+
+   ```bash
+   git clone https://github.com/Rokit12/posidea.git pos
+   python3 pos/backend/setup_pythonanywhere.py
+   ```
+
+It asks you to choose the owner's username and password, then prints your server address. Add `--sample` to the last line to start with the sample products. To update later: `cd ~/pos && git pull && python3 backend/setup_pythonanywhere.py`.
+
+**By hand**, if you prefer. In a Bash console there:
 
 ```bash
 git clone https://github.com/Rokit12/posidea.git pos

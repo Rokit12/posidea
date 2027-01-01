@@ -22,13 +22,13 @@ input[type=checkbox] { width: 22px; min-height: 22px; height: 22px; margin: 0; a
 .row { display: flex; flex-wrap: wrap; gap: 8px; } .row input { width: auto; }
 
 .login { min-height: 100dvh; display: grid; place-items: center; padding: 20px; background: linear-gradient(var(--grout) 1px, transparent 1px) 0 0/100% 72px, linear-gradient(90deg, var(--grout) 1px, transparent 1px) 0 0/144px 100%, #fff; }
-.login form { width: min(380px, 100%); display: grid; gap: 16px; padding: 28px; background: #fff; border: 1px solid var(--grout); border-top: 8px solid var(--green); }
+.login form { display: grid; gap: 16px; } .login .card { width: min(400px, 100%); display: grid; gap: 14px; padding: 28px; background: #fff; border: 1px solid var(--grout); border-top: 8px solid var(--green); }
 summary { cursor: pointer; min-height: 32px; } details .field { margin-top: 8px; }
 
 .shell { display: grid; grid-template-columns: 148px 1fr; height: 100dvh; }
 .rail { background: var(--green); color: #fff; display: flex; flex-direction: column; min-height: 0; }
 .shop { padding: 18px 16px; font-stretch: 80%; font-weight: 800; font-size: 1.15rem; line-height: 1.1; overflow-wrap: anywhere; }
-.shop small { display: block; margin-top: 6px; color: #d6e1dd; font-size: .8rem; font-weight: 500; line-height: 1.25; font-stretch: 100%; } .who label { display: grid; gap: 4px; padding: 6px 10px; color: var(--ink); font-weight: 600; }
+.shop small { display: block; margin-top: 6px; color: #d6e1dd; font-size: .8rem; font-weight: 500; line-height: 1.25; font-stretch: 100%; }
 .links { flex: 1; overflow: auto; } .links a { display: flex; align-items: center; min-height: 52px; padding: 0 16px; color: #fff; text-decoration: none; font-weight: 600; }
 .links a:hover { background: var(--green-d); } .links a[aria-current] { background: var(--room); color: var(--green); }
 .rail :focus-visible { outline-offset: -3px; }
@@ -114,3 +114,4 @@ dialog > header { display: flex; align-items: center; gap: 12px; padding: 14px 2
 .pricebox { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; } .pricebox .price { width: 104px; text-align: right; font-weight: 700; } .tip { margin: -6px 0 12px; color: var(--soft); } .page-admin .scroll + h2 { margin-top: 32px; } dialog details .pair { margin: 8px 0 14px; } dialog ul { margin: 0; padding-left: 20px; }
 @media (max-width: 560px) { .products :is(th, td):nth-child(2), .products .pricebox small { display: none; } .products :is(th, td) { padding: 8px 6px; } .pricebox { gap: 4px; } .pricebox .price { width: 78px; padding: 0 8px; } }
 .tip a, .tip .link { color: var(--green); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; } .tip .link { min-height: 0; padding: 0; border: 0; background: none; }
+.login .quiet { justify-self: start; } .login p:not(.error) { font-size: 1.1rem; }

@@ -17,7 +17,10 @@ let signedOut = () => {};
 export const onSignedOut = (f) => { signedOut = f; };
 
 export async function api(path, data, method = data ? "POST" : "GET") {
-  if (server.demo) return (await import("./demo.js")).handle(path, data, method);
+  if (server.demo) {
+    try { return await (await import("./demo.js")).handle(path, data, method, session.token); }
+    catch (e) { if (e.status === 401 && session.token) { session.token = null; signedOut(); } throw e; }
+  }
   if (!server.url) throw new Error("Enter the server address first.");
   if (location.protocol === "https:" && /^http:\/\/(?!localhost|127\.0\.0\.1)/.test(server.url)) throw new Error("The server address must start with https://");
   let r;

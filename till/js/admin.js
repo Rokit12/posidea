@@ -1,8 +1,9 @@
 // The admin dashboard: products, prices, categories, rooms, and the way to staff rights.
 import { api, server } from "./api.js";
 import { can, go, loadCatalog, state } from "./app.js";
+import { staffDialog } from "./staff.js";
 import { buildMenu } from "./menu-data.js";
-import { amount, cash, cents, DEPARTMENTS, dialog, downloadCsv, field, formDialog, h, input, money, plain, select, table, toast } from "./ui.js";
+import { amount, busy, cash, cents, DEPARTMENTS, dialog, downloadCsv, field, formDialog, h, input, money, plain, select, table, toast } from "./ui.js";
 
 const SELLING = ["restaurant", "pub", "butchery"].map((d) => [d, DEPARTMENTS[d]]);
 let find = "", lastCategory = null;
@@ -137,10 +138,12 @@ export async function adminView() {
   };
   paint();
   const fact = (n, v) => h("div", {}, h("dt", {}, n), h("dd", {}, v));
-  const rights = () => server.demo || !state.me.user.admin
-    ? dialog("Staff and rights", h("p", {}, server.demo ? "Staff accounts, passwords and rights are kept on your Django server, so they can be set once the server is connected." : "Your account cannot open the admin site. Ask the owner to tick \"Can sign in to this admin site\" for you."), server.demo && h("p", {}, "Until then, choose View as in the account menu to see what each role can do."))
-    : window.open(state.me.admin_url, "_blank", "noopener");
-  return [h("div.head", {}, h("h1", {}, "Admin"), h("button.primary", { type: "button", onclick: () => edit() }, "Add product"), h("button", { type: "button", onclick: addCategory }, "Add category"), rooms && h("button", { type: "button", onclick: () => editRoom() }, "Add room"), h("button", { type: "button", onclick: rights }, "Staff and rights")),
+  const rights = (e) => busy(e.target, async () => {
+    if (server.demo) return staffDialog();
+    if (state.me.user.admin) return void window.open(state.me.admin_url, "_blank", "noopener");
+    dialog("Staff and rights", h("p", {}, "Your account cannot open the admin site. Ask the owner to tick \"Can sign in to this admin site\" for you."));
+  });
+  return [h("div.head", {}, h("h1", {}, "Admin"), h("button.primary", { type: "button", onclick: () => edit() }, "Add product"), h("button", { type: "button", onclick: addCategory }, "Add category"), rooms && h("button", { type: "button", onclick: () => editRoom() }, "Add room"), can("manage_staff") && h("button", { type: "button", onclick: rights }, "Staff and rights")),
     h("dl.facts", {}, report && [fact("Sales today", cash(report.totals.sales)), fact("Bills today", report.totals.bills)], fact("Products on sale", state.catalog.products.filter((p) => p.active).length), report && fact("Running low", report.low_stock.length)),
     h("div.head", {}, h("h2", {}, "Products and prices"), input({ type: "search", placeholder: "Search products", "aria-label": "Search products", value: find, oninput: (e) => { find = e.target.value; paint(); } }), h("button", { type: "button", onclick: download }, "Download price list"), h("button", { type: "button", onclick: () => picker.click() }, "Upload price list"), picker),
     h("p.tip", {}, "Type a new price in the list and press Enter. It is saved straight away. ",

@@ -41,11 +41,12 @@ const find = (list, id, message) => list.find((x) => x.id === id) || fail(messag
 
 let db;
 const id = () => ++db.seq;
-const can = (r) => ROLES[db.role].includes(r);
+let me = null; // The person signed in on this device.
+const can = (r) => ROLES[me.role].includes(r);
 const need = (r, doing) => can(r) || fail(`You do not have the right to ${doing}. Ask a manager.`, 403);
 
 function seed() {
-  db = { seq: 0, bills: 0, role: "Manager", categories: [], products: [], rooms: [], stays: [], orders: [], payments: [], shifts: [], moves: [] };
+  db = { seq: 0, bills: 0, users: [], categories: [], products: [], rooms: [], stays: [], orders: [], payments: [], shifts: [], moves: [] };
   for (const [department, name, items] of MENU) {
     const c = { id: id(), name, department, position: db.categories.length };
     db.categories.push(c);
@@ -72,14 +73,101 @@ function seed() {
   db.stays.push({ id: id(), room: db.rooms[2].id, guest: "Grace Mwangi", phone: "", id_number: "", arrive: addDays(t, -2), depart: addDays(t, 1), rate: "2500.00", status: "active", checked_out_at: null },
     { id: id(), room: db.rooms[5].id, guest: "The Daniels family", phone: "", id_number: "", arrive: addDays(t, 2), depart: addDays(t, 5), rate: "4000.00", status: "reserved", checked_out_at: null });
 }
+let kept = false; // Whether this browser has let us save.
 function load() {
-  if (db) return;
-  try { db = JSON.parse(localStorage.getItem(KEY)); } catch { db = null; }
+  let text = null;
+  try { text = localStorage.getItem(KEY); } catch { /* Private mode */ }
+  if (text) { try { db = JSON.parse(text); kept = true; } catch { db = null; } } // Read each time, so two open tabs agree.
+  else if (kept) { db = null; kept = false; } // Cleared from another tab.
   if (!db?.products) seed();
+  db.users ||= [];
 }
-function save() { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch { /* Private mode: the data lasts until the page closes. */ } }
-export function setRole(role) { load(); db.role = role; save(); }
-export function resetDemo() { localStorage.removeItem(KEY); db = null; }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(db)); kept = true; } catch { /* Private mode: the data lasts until the page closes. */ } }
+export function resetDemo() { localStorage.removeItem(KEY); db = null; kept = false; }
+
+// --- Accounts on this device -------------------------------------------------------
+// A lock for a shared till. Passwords are stored scrambled, but the data itself sits in this
+// browser, so real protection comes only with the server.
+const hex = (bytes) => [...new Uint8Array(bytes)].map((x) => x.toString(16).padStart(2, "0")).join("");
+const random = () => hex(crypto.getRandomValues(new Uint8Array(16)));
+async function scramble(password, salt) {
+  const text = new TextEncoder(), key = await crypto.subtle.importKey("raw", text.encode(password), "PBKDF2", false, ["deriveBits"]);
+  return hex(await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: text.encode(salt), iterations: 310000 }, key, 256));
+}
+async function secret(password) {
+  password = String(password || "");
+  if (password.length < 8) fail("The password needs at least 8 characters.");
+  if (/^\d+$/.test(password)) fail("The password cannot be only numbers.");
+  const salt = random();
+  return { salt, hash: await scramble(password, salt), key: random() }; // A new key signs out older sessions.
+}
+const tokenOf = (u) => `${u.id}.${u.key}`;
+const person = (u) => ({ id: u.id, name: u.name, username: u.username, role: u.role, owner: !!u.owner, active: u.active });
+export const hasOwner = () => { load(); return db.users.length > 0; };
+function signIn(token) {
+  const u = db.users.find((x) => x.active && tokenOf(x) === token);
+  if (!u) fail("Sign in to go on.", 401);
+  me = u;
+}
+function checkNew(d) {
+  const name = words(d.name, "Name"), username = words(d.username, "Username").toLowerCase();
+  if (!/^[a-z0-9._-]{2,30}$/.test(username)) fail("The username can have 2 to 30 letters, numbers, dots, dashes or underscores.");
+  if (db.users.some((u) => u.username === username)) fail("That username is taken.");
+  if (db.users.some((u) => u.name.toLowerCase() === name.toLowerCase())) fail("Someone already has that name. Add a surname or initial.");
+  return { name, username };
+}
+async function accounts(path, d, method, token) {
+  const [what, number] = path.split("/");
+  load();
+  if (what === "setup") {
+    if (db.users.length) fail("This till already has an owner. Sign in instead.", 409);
+    checkNew(d);
+    const s = await secret(d.password);
+    load();
+    if (db.users.length) fail("This till already has an owner. Sign in instead.", 409);
+    const u = { id: id(), ...checkNew(d), role: "Manager", owner: true, active: true, ...s };
+    // Work done before there were sign-ins was recorded under the name Manager.
+    for (const o of db.orders) for (const k of ["staff", "closed_by", "voided_by"]) if (o[k] === "Manager") o[k] = u.name;
+    for (const x of db.shifts) if (x.role === "Manager") x.role = u.name;
+    db.users.push(u); save();
+    return { token: tokenOf(u) };
+  }
+  if (what === "login") {
+    const u = db.users.find((x) => x.username === String(d.username || "").trim().toLowerCase());
+    const given = await scramble(String(d.password || ""), u?.salt || "none");
+    if (!u || !u.active || given !== u.hash) fail("The username or password is wrong.");
+    return { token: tokenOf(u) };
+  }
+  signIn(token);
+  if (what === "password") {
+    if ((await scramble(String(d.current || ""), me.salt)) !== me.hash) fail("Your current password is wrong.");
+    const s = await secret(d.new);
+    load(); signIn(token); Object.assign(me, s); save();
+    return { token: tokenOf(me) };
+  }
+  need("manage_staff", "manage staff");
+  if (!d) return db.users.map(person);
+  const s = d.password ? await secret(d.password) : null;
+  load(); signIn(token);
+  if (d.role !== undefined && !Object.hasOwn(ROLES, d.role)) fail("Choose a role.");
+  let u;
+  if (number) {
+    u = find(db.users, Number(number), "That person was not found.");
+    if (u.owner && !me.owner) fail("Only the owner can change the owner's account.", 403);
+    if (u.owner && (d.active === false || (d.role && d.role !== "Manager"))) fail("The owner's account always stays on, with every right.");
+    if (u === me && d.active === false) fail("You cannot switch off your own account.");
+    if (d.role) u.role = d.role;
+    if (d.active !== undefined) u.active = d.active === true;
+    if (s) Object.assign(u, s);
+  } else {
+    if (!s) fail("Give this person a password.");
+    u = { id: id(), ...checkNew(d), role: d.role, active: true, ...s };
+    if (!u.role) fail("Choose a role.");
+    db.users.push(u);
+  }
+  save();
+  return { ...person(u), token: u === me ? tokenOf(u) : undefined };
+}
 
 // --- Rules -----------------------------------------------------------------------
 function price(o) {
@@ -91,13 +179,13 @@ function price(o) {
   if (o.items.length) o.items.reduce((a, b) => (b.net > a.net ? b : a)).net += o.total - sum(o.items, (i) => i.net);
 }
 const drawer = (s) => s.opening_cash + sum(db.payments.filter((p) => p.shift === s.id && p.method === "cash"), (p) => p.amount) + sum(s.moves, (m) => m.amount);
-const myShift = () => db.shifts.find((s) => s.role === db.role && !s.closed_at);
+const myShift = () => db.shifts.find((s) => s.role === me.name && !s.closed_at);
 function needShift() { need("take_payment", "take payments"); return myShift() || fail("Open your cash shift first.", 409); }
 function moveStock(p, change, kind, order = null, note = "") {
   if (!change || !p.track_stock) return;
   if (kind === "Sale" && p.stock + change < -1e-9) fail(`Not enough ${p.name}: ${showQty(Math.max(0, p.stock), p.unit)} left.`);
   p.stock = round6(p.stock + change);
-  db.moves.unshift({ id: id(), product: p.id, kind, change, balance: p.stock, staff: db.role, note, order, at: new Date().toISOString() });
+  db.moves.unshift({ id: id(), product: p.id, kind, change, balance: p.stock, staff: me.name, note, order, at: new Date().toISOString() });
 }
 function readPayments(raw) {
   return (raw || []).map((p) => {
@@ -109,7 +197,7 @@ function readPayments(raw) {
 }
 function takePayments(list, target) { if (list.length) { const s = needShift(); for (const p of list) db.payments.push({ ...p, ...target, shift: s.id, at: new Date().toISOString() }); } }
 function refund(method, amount, target) { if (amount > 0) { if (!["cash", "card", "mobile"].includes(method)) fail("Choose how to give the refund."); db.payments.push({ ...target, shift: needShift().id, method, amount: -amount, tendered: null, reference: "Refund", at: new Date().toISOString() }); } }
-const visible = (o) => can("view_all_sales") || o.staff === db.role || o.closed_by === db.role || (o.status === "open" && can("take_payment"));
+const visible = (o) => can("view_all_sales") || o.staff === me.name || o.closed_by === me.name || (o.status === "open" && can("take_payment"));
 
 function saveOrder(d, orderId) {
   if (!["sell_restaurant", "sell_pub", "sell_butchery", "take_payment"].some(can)) fail("You do not have the right to sell.", 403);
@@ -117,7 +205,7 @@ function saveOrder(d, orderId) {
   if (!orderId) {
     const done = db.orders.find((x) => x.uuid === d.uuid);
     if (done) return done;
-    o = { id: ++db.bills, uuid: d.uuid, status: "open", staff: db.role, closed_by: "", discount: 0, version: 0, created_at: new Date().toISOString(), closed_at: null, void_reason: "", stay: null, items: [] };
+    o = { id: ++db.bills, uuid: d.uuid, status: "open", staff: me.name, closed_by: "", discount: 0, version: 0, created_at: new Date().toISOString(), closed_at: null, void_reason: "", stay: null, items: [] };
     db.orders.push(o);
   } else {
     o = db.orders.find((x) => x.id === orderId && visible(x)) || fail("That bill was not found.");
@@ -154,7 +242,7 @@ function saveOrder(d, orderId) {
     need("take_payment", "charge bills to a room");
     o.stay = (db.stays.find((s) => s.id === d.stay && s.status === "active") || fail("Choose a guest who is checked in.")).id;
   }
-  if (d.action !== "hold") Object.assign(o, { status: d.action === "pay" ? "paid" : "room", closed_by: db.role, closed_at: new Date().toISOString() });
+  if (d.action !== "hold") Object.assign(o, { status: d.action === "pay" ? "paid" : "room", closed_by: me.name, closed_at: new Date().toISOString() });
   return o;
 }
 
@@ -166,7 +254,7 @@ function voidOrder(orderId, d) {
   o.void_reason = words(d.reason, "Reason");
   for (const p of db.payments.filter((x) => x.order === o.id)) refund(p.method, p.amount, { order: o.id });
   if (d.restock) for (const i of o.items) moveStock(db.products.find((p) => p.id === i.product), i.qty, "Returned to stock", o.id, "Bill voided");
-  Object.assign(o, { status: "void", voided_by: db.role, voided_at: new Date().toISOString() });
+  Object.assign(o, { status: "void", voided_by: me.name, voided_at: new Date().toISOString() });
   return o;
 }
 
@@ -214,7 +302,7 @@ function stayAction(s, action, d) {
     const b = stayBill(s), room = db.rooms.find((r) => r.id === s.room), now = new Date().toISOString();
     if (b.balance > 0) fail(`${plain(b.balance)} is still owed.`, 409);
     refund(d.refund_method, -b.balance, { stay: s.id });
-    const o = { id: ++db.bills, uuid: `stay-${s.id}`, status: "paid", table: `Room ${room.number}`, staff: db.role, closed_by: db.role, discount: 0, version: 1, created_at: now, closed_at: now, void_reason: "", stay: s.id,
+    const o = { id: ++db.bills, uuid: `stay-${s.id}`, status: "paid", table: `Room ${room.number}`, staff: me.name, closed_by: me.name, discount: 0, version: 1, created_at: now, closed_at: now, void_reason: "", stay: s.id,
       items: [{ id: id(), product: null, name: `Room ${room.number}, ${s.guest}`, unit: "night", price: s.rate, cost: "0", qty: b.nights, note: "", department: "rooms" }] };
     price(o); db.orders.push(o);
     Object.assign(s, { status: "done", checked_out_at: now }); room.status = "cleaning";
@@ -279,7 +367,7 @@ const newest = (list) => [...list].sort((a, b) => b.id - a.id);
 
 function route(path, d, method) {
   const url = new URL(path, "https://demo.invalid/"), [, a, b, c] = url.pathname.split("/"), q = url.searchParams, n = Number(b);
-  if (a === "me") return { user: { id: 0, name: db.role, username: db.role, admin: false }, rights: ROLES[db.role], shift: myShift() ? shiftOut(myShift()) : null, today: today(), business: BUSINESS };
+  if (a === "me") return { user: { id: 0, name: me.name, username: me.username, admin: false, owner: !!me.owner }, rights: ROLES[me.role], shift: myShift() ? shiftOut(myShift()) : null, today: today(), business: BUSINESS };
   if (a === "catalog") {
     const costs = ["manage_products", "manage_stock", "view_reports"].some(can);
     return { categories: db.categories, products: db.products.filter((p) => costs || p.active).map((p) => ({ ...p, cost: costs ? p.cost : undefined })).sort((x, y) => x.category - y.category || x.name.localeCompare(y.name)) };
@@ -299,8 +387,8 @@ function route(path, d, method) {
     return list.filter((o) => { const day = dayOf(o.closed_at || o.created_at); return o.status !== "open" && day >= q.get("from") && day <= q.get("to"); }).map(orderOut);
   }
   if (a === "shift") {
-    if (!b) return newest(db.shifts.filter((s) => can("view_reports") || s.role === db.role)).map((s) => shiftOut(s, can("view_reports")));
-    if (b === "open") { need("take_payment", "open a shift"); if (myShift()) fail("You already have an open shift.", 409); const s = { id: id(), role: db.role, opened_at: new Date().toISOString(), closed_at: null, opening_cash: cents(num(d.opening_cash || 0, "Opening cash")), moves: [] }; db.shifts.push(s); return shiftOut(s); }
+    if (!b) return newest(db.shifts.filter((s) => can("view_reports") || s.role === me.name)).map((s) => shiftOut(s, can("view_reports")));
+    if (b === "open") { need("take_payment", "open a shift"); if (myShift()) fail("You already have an open shift.", 409); const s = { id: id(), role: me.name, opened_at: new Date().toISOString(), closed_at: null, opening_cash: cents(num(d.opening_cash || 0, "Opening cash")), moves: [] }; db.shifts.push(s); return shiftOut(s); }
     const s = needShift();
     if (b === "cash") { const v = cents(num(d.amount, "Amount", true)); if (d.direction === "out" && v > drawer(s)) fail("There is not that much cash in the drawer."); s.moves.push({ amount: d.direction === "in" ? v : -v, note: words(d.note, "Reason"), at: new Date().toISOString() }); return { ok: true }; }
     Object.assign(s, { counted_cash: cents(num(d.counted, "Counted cash")), expected_cash: drawer(s), note: words(d.note), closed_at: new Date().toISOString() });
@@ -324,8 +412,10 @@ function route(path, d, method) {
   fail("This part needs your own server. Connect it from the account menu.");
 }
 
-export function handle(path, data, method) {
+export async function handle(path, data, method, token) {
+  if (/^(setup|login|password|staff)\//.test(path)) return accounts(path, data, method, token);
   load();
+  signIn(token);
   const undo = JSON.stringify(db);
   try { const answer = JSON.parse(JSON.stringify(route(path, data, method))); if (data) save(); return answer; }
   catch (e) { db = JSON.parse(undo); throw e; } // Like the server, a refused action changes nothing.
