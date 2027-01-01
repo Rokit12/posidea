@@ -1,6 +1,7 @@
 import uuid
 from datetime import timedelta
 from decimal import Decimal as D
+from zoneinfo import ZoneInfo
 
 from django.contrib.auth.models import Group, Permission, User
 from django.core.cache import cache
@@ -260,7 +261,8 @@ class StockTests(Base):
 class RoomTests(Base):
     def setUp(self):
         super().setUp()
-        self.today, self.room = timezone.localdate(), Room.objects.get(number="103")  # 65 a night
+        # The business day, as the server sees it: Nairobi can already be a day ahead of UTC.
+        self.today, self.room = timezone.localdate(timezone=ZoneInfo(Business.load().timezone)), Room.objects.get(number="103")  # 65 a night
         self.c = self.api("manager")
         self.post(self.c, "/api/shift/open/", {"opening_cash": 500})
 

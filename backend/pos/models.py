@@ -52,7 +52,7 @@ def valid_timezone(value):
 class Business(models.Model):
     name = models.CharField(max_length=80, default="StopOver Chomazone")
     address = models.CharField(max_length=160, blank=True)
-    phone = models.CharField(max_length=40, blank=True)
+    phone = models.CharField(max_length=40, blank=True, default="0790 587 092")
     till_number = models.CharField(max_length=20, blank=True, default="3305783",
                                    help_text="Mobile money till number, printed on receipts. Leave empty to hide it.")
     currency = models.CharField(max_length=6, default="KSh", help_text="Shown before prices, such as KSh or $")

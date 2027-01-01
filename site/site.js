@@ -6,15 +6,17 @@ const put = (id, value, href) => {
   row.hidden = false;
   return true;
 };
+// Dials from anywhere: 0790... becomes +254790...
+const dial = `tel:${(d.phone || "").replace(/[^\d+]/g, "").replace(/^0/, "+254")}`;
 const safeMap = /^https:\/\//.test(d.map || "") ? d.map : "";
 const any = [
-  put("where", d.place, safeMap), put("hours", d.hours), put("phone", d.phone, `tel:${(d.phone || "").replace(/[^\d+]/g, "")}`),
+  put("where", d.place, safeMap), put("hours", d.hours), put("phone", d.phone, dial),
   put("whatsapp", d.whatsapp && "Send a message", `https://wa.me/${(d.whatsapp || "").replace(/\D/g, "")}`),
 ].some(Boolean);
 document.getElementById("details").hidden = !any;
 if (d.phone) {
   const call = document.getElementById("call");
-  call.href = `tel:${d.phone.replace(/[^\d+]/g, "")}`;
+  call.href = dial;
   call.textContent = `Call ${d.phone}`;
   call.hidden = false;
 }
