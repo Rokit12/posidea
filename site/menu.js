@@ -58,6 +58,7 @@ async function load() {
   try {
     let about;
     [menu, about] = await read();
+    if (server && typeof menu.till_number === "string") window.showTill(menu.till_number);
     const priced = menu.departments.some((d) => d.categories.some((c) => c.items.some(price)));
     note.textContent = about || (priced ? "" : "Ask at the counter for today\u2019s prices.");
     note.hidden = !note.textContent;

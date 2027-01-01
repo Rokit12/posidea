@@ -124,8 +124,10 @@ def public_menu(request):
     for p in products:
         categories = departments.setdefault(p.category.department, {})
         categories.setdefault(p.category.name, []).append({"name": p.name, "price": p.price, "unit": p.unit})
+    business = Business.load()
     response = Response({
-        "currency": Business.load().currency,
+        "currency": business.currency,
+        "till_number": business.till_number,
         "departments": [{"id": code, "name": str(label), "categories": [{"name": n, "items": i} for n, i in departments[code].items()]}
                         for code, label in Department.choices if code in departments],
     })

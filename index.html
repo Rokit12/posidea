@@ -20,7 +20,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <nav aria-label="Main">
-    <a href="#menu">Menu</a><a href="#pub">Pub</a><a href="#butchery">Butchery</a><a href="#rooms">Rooms</a>
+    <a href="#menu">Menu</a><a href="#pub">Pub</a><a href="#butchery">Butchery</a><a href="#rooms">Rooms</a><a href="#pay">Pay</a>
     <a class="staff" href="till/">Staff sign in</a>
   </nav>
 </header>
@@ -106,7 +106,29 @@
 </section>
 </main>
 
-<footer><strong>StopOver Chomazone</strong><a href="till/">Staff sign in</a></footer>
+<footer>
+  <div class="foot">
+    <section class="brand">
+      <h2>StopOver Chomazone</h2>
+      <p>Nyama choma, pub, butchery and rooms.</p>
+    </section>
+    <section class="pay" id="pay">
+      <h3>How to pay</h3>
+      <div id="tillrow"><p>Mobile money till number</p>
+        <p class="tillnumber"><strong id="tillnumber">3305783</strong> <button type="button" id="copytill">Copy</button></p></div>
+      <p>Or pay cash at the counter. Ask for your receipt.</p>
+    </section>
+    <section id="footcontact" hidden>
+      <h3>Find us</h3>
+      <ul id="footdetails"></ul>
+    </section>
+    <nav aria-label="Footer">
+      <h3>Look around</h3>
+      <ul><li><a href="#menu">Menu and prices</a></li><li><a href="#pub">Pub</a></li><li><a href="#butchery">Butchery</a></li><li><a href="#rooms">Rooms</a></li></ul>
+    </nav>
+  </div>
+  <div class="base"><span>© <span id="year">2027</span> StopOver Chomazone</span><a href="till/">Staff sign in</a></div>
+</footer>
 <script src="site/details.js"></script>
 <script src="site/site.js"></script>
 <script src="till/config.js"></script>

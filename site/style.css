@@ -42,7 +42,11 @@ a { color: inherit; } :focus-visible { outline: 4px solid var(--ink); outline-of
 
 .visit { background: var(--yellow); padding: clamp(56px, 8vw, 104px) var(--pad); text-align: center; } .visit h2 { font-size: clamp(3.6rem, 13vw, 10rem); font-weight: 900; font-stretch: 112%; color: var(--green); line-height: .9; } .visit > p { margin-top: 22px; font-size: 1.35rem; font-weight: 600; }
 .visit dl { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px 56px; margin-top: 34px; } .visit dt { font-weight: 700; } .visit dd { font-size: 1.3rem; }
-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 26px var(--pad); background: var(--ink); color: #fff; }
+footer { background: var(--ink); color: #fff; padding: clamp(44px, 6vw, 76px) var(--pad) 0; } footer :focus-visible { outline-color: var(--yellow); }
+.foot { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 40px clamp(28px, 4vw, 60px); } .foot h2 { font-size: 1.9rem; font-stretch: 108%; color: var(--yellow); } .foot h3 { font-size: 1.15rem; margin-bottom: 10px; } .foot p { max-width: 24em; } .brand p { margin-top: 12px; }
+.foot ul a, .base a { display: inline-flex; align-items: center; min-height: 40px; text-underline-offset: 5px; } .foot li { min-height: 32px; }
+.tillnumber { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 4px 0 10px; } .tillnumber strong { font-size: 2.3rem; font-weight: 850; line-height: 1.1; color: var(--yellow); font-variant-numeric: tabular-nums; user-select: all; } .tillnumber button { min-height: 44px; padding: 0 16px; border: 2px solid #fff; border-radius: 4px; background: none; color: #fff; font: inherit; font-weight: 700; cursor: pointer; } .tillnumber button:hover { background: #fff; color: var(--ink); }
+.base { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 24px; margin-top: 44px; padding: 14px 0 20px; border-top: 1px solid #ffffff40; }
 
 @media (max-width: 760px) {
   body { font-size: 1.05rem; } .hero h1 { font-size: 13.8vw; } .top nav { gap: 0 18px; }

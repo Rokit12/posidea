@@ -226,6 +226,7 @@ class StockTests(Base):
         r = anyone.get("/api/menu/", HTTP_ORIGIN="http://localhost:8080")
         self.assertEqual(r.status_code, 200)
         self.assertIn("access-control-allow-origin", r.headers)
+        self.assertEqual(r.data["till_number"], "3305783")
         self.assertEqual([d["id"] for d in r.data["departments"]], ["restaurant", "pub", "butchery"])
         items = {i["name"]: i for d in r.data["departments"] for c in d["categories"] for i in c["items"]}
         self.assertEqual(set(items["Beef burger"]), {"name", "price", "unit"})  # no cost, no stock
