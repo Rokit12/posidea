@@ -221,6 +221,21 @@ class StockTests(Base):
         self.assertEqual(StockMove.objects.count(), 3)
         self.post(self.api("cashier"), url, {"product": pk, "kind": "receive", "qty": 1}, 403)
 
+    def test_public_menu(self):
+        anyone = APIClient()
+        r = anyone.get("/api/menu/", HTTP_ORIGIN="http://localhost:8080")
+        self.assertEqual(r.status_code, 200)
+        self.assertIn("access-control-allow-origin", r.headers)
+        self.assertEqual([d["id"] for d in r.data["departments"]], ["restaurant", "pub", "butchery"])
+        items = {i["name"]: i for d in r.data["departments"] for c in d["categories"] for i in c["items"]}
+        self.assertEqual(set(items["Beef burger"]), {"name", "price", "unit"})  # no cost, no stock
+        m = self.api("manager")
+        self.post(m, f"/api/products/{self.burger.pk}/", {"price": 480}, method="patch")
+        self.post(m, f"/api/products/{self.soda.pk}/", {"active": False}, method="patch")
+        now = {i["name"]: i["price"] for d in anyone.get("/api/menu/").data["departments"] for c in d["categories"] for i in c["items"]}
+        self.assertEqual(now["Beef burger"], 480)
+        self.assertNotIn("Soda, 500 ml", now)
+
     def test_opening_stock_from_the_till(self):
         m, new = self.api("manager"), {"name": "Ribs", "category": self.beef.category_id, "unit": "kg", "price": 850}
         p = self.post(m, "/api/products/", {**new, "track_stock": True, "opening_stock": "8.5"})

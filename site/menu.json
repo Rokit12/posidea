@@ -1,0 +1,253 @@
+{
+ "currency": "KSh",
+ "departments": [
+  {
+   "id": "restaurant",
+   "name": "Restaurant",
+   "categories": [
+    {
+     "name": "Grill",
+     "items": [
+      {
+       "name": "Beef burger",
+       "price": null,
+       "unit": "each"
+      },
+      {
+       "name": "Grilled beef, half kilo",
+       "price": null,
+       "unit": "each"
+      },
+      {
+       "name": "Grilled goat, half kilo",
+       "price": null,
+       "unit": "each"
+      },
+      {
+       "name": "Quarter chicken and chips",
+       "price": null,
+       "unit": "each"
+      }
+     ]
+    },
+    {
+     "name": "Mains",
+     "items": [
+      {
+       "name": "Beef stew and rice",
+       "price": null,
+       "unit": "each"
+      },
+      {
+       "name": "Fried fish and ugali",
+       "price": null,
+       "unit": "each"
+      },
+      {
+       "name": "Vegetable curry",
+       "price": null,
+       "unit": "each"
+      }
+     ]
+    },
+    {
+     "name": "Sides",
+     "items": [
+      {
+       "name": "Chips",
+       "price": null,
+       "unit": "each"
+      },
+      {
+       "name": "Sauteed greens",
+       "price": null,
+       "unit": "each"
+      },
+      {
+       "name": "Tomato and onion salad",
+       "price": null,
+       "unit": "each"
+      }
+     ]
+    },
+    {
+     "name": "Drinks",
+     "items": [
+      {
+       "name": "Black coffee",
+       "price": null,
+       "unit": "each"
+      },
+      {
+       "name": "Soda, 500 ml",
+       "price": null,
+       "unit": "each"
+      },
+      {
+       "name": "Tea with milk",
+       "price": null,
+       "unit": "each"
+      },
+      {
+       "name": "Water, 1 litre",
+       "price": null,
+       "unit": "each"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pub",
+   "name": "Pub",
+   "categories": [
+    {
+     "name": "Beer and cider",
+     "items": [
+      {
+       "name": "Cider, 330 ml bottle",
+       "price": null,
+       "unit": "each"
+      },
+      {
+       "name": "Draught beer, pint",
+       "price": null,
+       "unit": "each"
+      },
+      {
+       "name": "Lager, 500 ml bottle",
+       "price": null,
+       "unit": "each"
+      },
+      {
+       "name": "Stout, 500 ml bottle",
+       "price": null,
+       "unit": "each"
+      }
+     ]
+    },
+    {
+     "name": "Spirits",
+     "items": [
+      {
+       "name": "Gin, single",
+       "price": null,
+       "unit": "each"
+      },
+      {
+       "name": "Vodka, single",
+       "price": null,
+       "unit": "each"
+      },
+      {
+       "name": "Whisky, single",
+       "price": null,
+       "unit": "each"
+      }
+     ]
+    },
+    {
+     "name": "Wine and mixers",
+     "items": [
+      {
+       "name": "Red wine, glass",
+       "price": null,
+       "unit": "each"
+      },
+      {
+       "name": "Tonic water, 300 ml",
+       "price": null,
+       "unit": "each"
+      },
+      {
+       "name": "White wine, glass",
+       "price": null,
+       "unit": "each"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "butchery",
+   "name": "Butchery",
+   "categories": [
+    {
+     "name": "Beef",
+     "items": [
+      {
+       "name": "Beef boneless",
+       "price": null,
+       "unit": "kg"
+      },
+      {
+       "name": "Beef on bone",
+       "price": null,
+       "unit": "kg"
+      },
+      {
+       "name": "Fillet steak",
+       "price": null,
+       "unit": "kg"
+      },
+      {
+       "name": "Minced beef",
+       "price": null,
+       "unit": "kg"
+      }
+     ]
+    },
+    {
+     "name": "Goat and lamb",
+     "items": [
+      {
+       "name": "Goat meat",
+       "price": null,
+       "unit": "kg"
+      },
+      {
+       "name": "Lamb chops",
+       "price": null,
+       "unit": "kg"
+      }
+     ]
+    },
+    {
+     "name": "Poultry",
+     "items": [
+      {
+       "name": "Chicken wings",
+       "price": null,
+       "unit": "kg"
+      },
+      {
+       "name": "Whole chicken",
+       "price": null,
+       "unit": "each"
+      }
+     ]
+    },
+    {
+     "name": "Offal and sausages",
+     "items": [
+      {
+       "name": "Beef sausages",
+       "price": null,
+       "unit": "kg"
+      },
+      {
+       "name": "Liver",
+       "price": null,
+       "unit": "kg"
+      },
+      {
+       "name": "Tripe",
+       "price": null,
+       "unit": "kg"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

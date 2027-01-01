@@ -20,7 +20,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <nav aria-label="Main">
-    <a href="#choma">Choma</a><a href="#pub">Pub</a><a href="#butchery">Butchery</a><a href="#rooms">Rooms</a>
+    <a href="#menu">Menu</a><a href="#pub">Pub</a><a href="#butchery">Butchery</a><a href="#rooms">Rooms</a>
     <a class="staff" href="till/">Staff till</a>
   </nav>
 </header>
@@ -29,7 +29,7 @@
 <section class="hero">
   <h1><span>StopOver</span> <span>Chomazone</span></h1>
   <p class="lead">Nyama choma off the charcoal, cold drinks to go with it, and a bed if the road can wait until morning.</p>
-  <p class="go"><a class="button" id="call" hidden></a><a class="button" href="#choma">See what’s cooking</a></p>
+  <p class="go"><a class="button" id="call" hidden></a><a class="button" href="#menu" data-dept="restaurant">See the menu</a></p>
   <svg class="grill" viewBox="0 -24 1200 454" role="img" aria-label="A drum grill loaded with ribs, sausages, a goat leg and maize over glowing charcoal">
     <g class="smoke" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round">
       <path d="M392 122c-26-26 24-40 0-70s22-34 4-52"/><path d="M640 104c-26-24 24-38 0-66s18-28 6-44"/><path d="M842 122c-26-26 24-40 0-70s22-34 4-52"/>
@@ -70,15 +70,14 @@
       <svg viewBox="0 0 160 120" aria-hidden="true"><g stroke="#17302a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"><rect x="12" y="66" width="136" height="38" rx="8" fill="#b97a3d"/><path d="M34 66c0-16 10-24 22-22s14 10 14 22zM72 66c-2-20 10-28 22-24s14 12 12 24z" fill="#9c3b1e"/><path d="M110 66c0-12 8-18 16-16s10 8 10 16z" fill="#fff"/><path d="M48 28c-8-8 6-12 0-22M84 28c-8-8 6-12 0-22" fill="none" stroke="#fff"/></g></svg>
       <h3>Eat it hot</h3><p>It comes off the charcoal and onto the board. Or take it home fresh and cook it yourself.</p></li>
   </ol>
+  <p class="meat"><a class="button" href="#menu" data-dept="butchery">Meat prices by the kilo</a></p>
 </section>
 
-<section class="board" id="choma">
-  <div class="boardhead"><h2>From the grill and the kitchen</h2><p>Order at the counter or from your table.</p></div>
-  <div class="lists">
-    <div><h3>On the charcoal</h3><ul><li>Goat</li><li>Beef</li><li>Chicken</li><li>Sausages</li></ul></div>
-    <div><h3>On the side</h3><ul><li>Ugali</li><li>Chips</li><li>Greens</li><li>Tomato and onion salad</li></ul></div>
-    <div><h3>From the kitchen</h3><ul><li>Beef stew and rice</li><li>Fried fish</li><li>Burgers</li><li>Vegetable curry</li></ul></div>
-  </div>
+<section class="board" id="menu">
+  <div class="boardhead"><h2>The menu</h2><div class="tabs" id="tabs" role="tablist" aria-label="Menu"></div></div>
+  <div class="lists" id="list" role="tabpanel" aria-live="polite"><p>Loading the menu</p></div>
+  <p class="menunote" id="menunote" hidden></p>
+  <noscript><p>Ask at the counter for the menu and prices.</p></noscript>
 </section>
 
 <div class="pair">
@@ -86,6 +85,7 @@
     <svg viewBox="0 0 220 240" aria-hidden="true"><g stroke="#17302a" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"><path d="M150 96h28c18 0 24 12 24 28v32c0 18-10 28-28 28h-24" fill="none" stroke-width="16"/><path d="M34 74h118v134c0 12-6 18-18 18H52c-12 0-18-6-18-18z" fill="#f8c62c"/><path d="M64 112v82M93 112v82M122 112v82" fill="none" stroke="#fff4c4"/><path d="M26 82c-14-20 4-42 24-36 6-26 44-30 54-8 20-14 48 0 44 24 20 6 14 30-4 30-10 0-10 22-20 22s-8-20-22-20-10 12-22 12-10-14-24-14-20 0-30-10z" fill="#fff"/></g></svg>
     <h2>The pub</h2>
     <p>Beer and cider, spirits, wine and sodas. Food and drinks go on one bill, so nobody has to do the maths at the end.</p>
+    <p><a class="more" href="#menu" data-dept="pub">Drinks and prices</a></p>
   </section>
   <section class="rooms" id="rooms">
     <svg viewBox="0 0 220 240" aria-hidden="true"><g stroke="#17302a" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"><circle cx="74" cy="60" r="40" fill="none" stroke-width="14"/><path d="M74 100v112M74 180h30M74 206h22" fill="none" stroke-width="14"/><path d="M110 74l28 26" fill="none"/><path d="M138 90l48 16c8 3 12 10 10 18l-22 74c-3 8-10 12-18 10l-34-10c-8-3-12-10-10-18l18-82z" fill="#f8c62c"/><circle cx="146" cy="112" r="7" fill="#fff"/></g></svg>
@@ -109,5 +109,7 @@
 <footer><strong>StopOver Chomazone</strong><a href="till/">Staff till</a></footer>
 <script src="site/details.js"></script>
 <script src="site/site.js"></script>
+<script src="till/config.js"></script>
+<script type="module" src="site/menu.js"></script>
 </body>
 </html>

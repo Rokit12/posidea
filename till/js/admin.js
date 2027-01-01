@@ -1,6 +1,7 @@
 // The admin dashboard: products, prices, categories, rooms, and the way to staff rights.
 import { api, server } from "./api.js";
 import { can, go, loadCatalog, state } from "./app.js";
+import { buildMenu } from "./menu-data.js";
 import { amount, cash, cents, DEPARTMENTS, dialog, downloadCsv, field, formDialog, h, input, money, plain, select, table, toast } from "./ui.js";
 
 const SELLING = ["restaurant", "pub", "butchery"].map((d) => [d, DEPARTMENTS[d]]);
@@ -86,6 +87,12 @@ export async function adminView() {
     const by = Object.fromEntries(cats().map((c) => [c.id, c]));
     downloadCsv("price list.csv", [HEADS, ...state.catalog.products.map((p) => [p.name, DEPARTMENTS[by[p.category].department], by[p.category].name, p.unit, Number(p.price), Number(p.cost), p.code, p.active ? "yes" : "no"])]);
   }
+  // Without a server the website cannot read this device, so the menu goes up as a file.
+  function websiteMenu() {
+    const url = URL.createObjectURL(new Blob([JSON.stringify(buildMenu(state.catalog, state.me.business.currency), null, 1)], { type: "application/json" }));
+    h("a", { href: url, download: "menu.json" }).click();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+  }
   async function upload(file) {
     const { rows, problems } = readList(await file.text());
     if (problems.length) return void dialog("The price list was not uploaded", h("p", {}, "Nothing was changed. Fix these lines and upload it again."), h("ul", {}, problems.slice(0, 12).map((t) => h("li", {}, t))), problems.length > 12 && h("p", {}, `And ${problems.length - 12} more.`));
@@ -136,7 +143,9 @@ export async function adminView() {
   return [h("div.head", {}, h("h1", {}, "Admin"), h("button.primary", { type: "button", onclick: () => edit() }, "Add product"), h("button", { type: "button", onclick: addCategory }, "Add category"), rooms && h("button", { type: "button", onclick: () => editRoom() }, "Add room"), h("button", { type: "button", onclick: rights }, "Staff and rights")),
     h("dl.facts", {}, report && [fact("Sales today", cash(report.totals.sales)), fact("Bills today", report.totals.bills)], fact("Products on sale", state.catalog.products.filter((p) => p.active).length), report && fact("Running low", report.low_stock.length)),
     h("div.head", {}, h("h2", {}, "Products and prices"), input({ type: "search", placeholder: "Search products", "aria-label": "Search products", value: find, oninput: (e) => { find = e.target.value; paint(); } }), h("button", { type: "button", onclick: download }, "Download price list"), h("button", { type: "button", onclick: () => picker.click() }, "Upload price list"), picker),
-    h("p.tip", {}, "Type a new price in the list and press Enter. It is saved straight away."), box,
+    h("p.tip", {}, "Type a new price in the list and press Enter. It is saved straight away. ",
+      server.demo ? "Only this device sees it on the website menu until your server is connected or the menu file is put online. " : "Everything on sale also shows on the website menu. ",
+      h("a", { href: "../#menu", target: "_blank", rel: "noopener" }, "See the website menu"), server.demo && [" or ", h("button.link", { type: "button", onclick: websiteMenu }, "download the menu file")]), box,
     rooms && [h("h2", {}, "Rooms and rates"), table(["Room", "Type", "#Rate per night", ""], rooms.rooms.map((r) => [r.number, r.kind, cash(r.rate), h("button", { type: "button", "aria-label": `Edit room ${r.number}`, onclick: () => editRoom(r) }, "Edit")]), "No rooms yet.")]].flat().filter(Boolean);
 }
 

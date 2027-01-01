@@ -113,3 +113,4 @@ dialog > header { display: flex; align-items: center; gap: 12px; padding: 14px 2
 /* Admin */
 .pricebox { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; } .pricebox .price { width: 104px; text-align: right; font-weight: 700; } .tip { margin: -6px 0 12px; color: var(--soft); } .page-admin .scroll + h2 { margin-top: 32px; } dialog details .pair { margin: 8px 0 14px; } dialog ul { margin: 0; padding-left: 20px; }
 @media (max-width: 560px) { .products :is(th, td):nth-child(2), .products .pricebox small { display: none; } .products :is(th, td) { padding: 8px 6px; } .pricebox { gap: 4px; } .pricebox .price { width: 78px; padding: 0 8px; } }
+.tip a, .tip .link { color: var(--green); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; } .tip .link { min-height: 0; padding: 0; border: 0; background: none; }

@@ -4,6 +4,7 @@ from . import views as v
 
 urlpatterns = [
     path("health/", v.health),
+    path("menu/", v.public_menu),
     path("login/", v.login),
     path("me/", v.me),
     path("password/", v.change_password),

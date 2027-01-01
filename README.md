@@ -13,7 +13,12 @@ GitHub Pages only serves plain files and cannot run Python, so Django needs its 
 
 ## The public website
 
-The landing page is `index.html`. Put your phone, WhatsApp, location, map link and opening hours in `site/details.js`; anything left empty stays hidden. The dishes and rooms are listed in `index.html`.
+The landing page is `index.html`. Put your phone, WhatsApp, location, map link and opening hours in `site/details.js`; anything left empty stays hidden. The **Menu** shows every product that is on sale, with its price:
+
+- **Once the server is connected** (`API_URL` in `till/config.js`), it reads the prices live from Django. A change in Admin shows within a minute.
+- **Until then**, customers see `site/menu.json`. On the till's Admin page choose "download the menu file" and put that file in the `site` folder in place of the old one. The device that runs the till shows its own prices as a preview.
+
+Costs and stock levels are never sent to the website.
 
 ## Before a server is connected
 

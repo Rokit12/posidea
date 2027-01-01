@@ -16,7 +16,7 @@ from rest_framework.throttling import ScopedRateThrottle
 
 from . import services as s
 from .auth import make_token
-from .models import (RIGHTS, ZERO, Business, Category, Order, OrderItem, Payment, Product, Room, Shift, Stay, StockMove)
+from .models import (RIGHTS, ZERO, Business, Category, Department, Order, OrderItem, Payment, Product, Room, Shift, Stay, StockMove)
 
 
 def needs(*rights):
@@ -111,6 +111,26 @@ def stay_data(st, full=False):
 @permission_classes([AllowAny])
 def health(request):
     return Response({"ok": True, "app": "restaurant-pub-pos", "name": Business.load().name})
+
+
+@api_view(["GET"])
+@authentication_classes([])
+@permission_classes([AllowAny])
+def public_menu(request):
+    """What customers see on the website. Names and prices only: never costs or stock."""
+    departments = {}
+    products = (Product.objects.filter(active=True).select_related("category")
+                .order_by("category__position", "category__name", "name"))
+    for p in products:
+        categories = departments.setdefault(p.category.department, {})
+        categories.setdefault(p.category.name, []).append({"name": p.name, "price": p.price, "unit": p.unit})
+    response = Response({
+        "currency": Business.load().currency,
+        "departments": [{"id": code, "name": str(label), "categories": [{"name": n, "items": i} for n, i in departments[code].items()]}
+                        for code, label in Department.choices if code in departments],
+    })
+    response["Cache-Control"] = "public, max-age=30"
+    return response
 
 
 class LoginThrottle(ScopedRateThrottle):
