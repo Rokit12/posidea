@@ -29,6 +29,7 @@ for (const id of ["where", "hours", "phone", "whatsapp"]) {
   const li = document.createElement("li"), link = row.querySelector("dd a");
   if (id === "whatsapp") link.textContent = "WhatsApp us";
   li.append(...[...row.querySelector("dd").childNodes].map((n) => n.cloneNode(true)));
+  if (id === "hours") li.prepend("Open: ");
   foot.append(li);
 }
 document.getElementById("footcontact").hidden = !foot.children.length;

@@ -5,5 +5,5 @@ window.DETAILS = {
   place: "",      // "Along Nakuru Road, next to the Total station"
   map: "",        // a Google Maps link to the place
   till: "3305783",  // mobile money till number; the server's Business settings take over once it is connected
-  hours: "",      // "Every day, 10 am to midnight"
+  hours: "Every day until midnight",      // "Every day, 10 am to midnight"
 };
