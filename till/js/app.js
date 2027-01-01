@@ -36,7 +36,7 @@ function clearDevice(title, text) {
 
 function frame(title, content) {
   document.querySelectorAll("dialog").forEach((d) => d.close());
-  app.replaceChildren(h("main.login", {}, h("div.card", {}, h("img", { src: "icon.svg", alt: "", width: 56, height: 56 }), h("h1", {}, "StopOver Chomazone"), h("p", {}, title), content)));
+  app.replaceChildren(h("main.login", {}, h("div.card", {}, h("a.logo", { href: "../", title: "Back to website" }, h("img", { src: "icon.svg", alt: "", width: 56, height: 56 }), h("h1", {}, "StopOver Chomazone")), h("p", {}, title), content, h("a.back", { href: "../" }, "Back to website"))));
 }
 function signInForm(fields, label, send) {
   const error = h("p.error", { role: "alert", hidden: true }), button = h("button.primary", { type: "submit" }, label);
@@ -103,8 +103,9 @@ async function draw() {
   document.title = `${page ? page[1] : "Till"} | ${business.name}`;
   app.replaceChildren(h("div.shell", {},
     h("nav.rail", { "aria-label": "Main" },
-      h("strong.shop", {}, business.name, server.demo && h("small", {}, "Saved on this device only")),
-      h("div.links", {}, pages.map((p) => h("a", { href: "#" + p[0], "aria-current": p === page ? "page" : null }, p[1]))),
+      h("div.shop", {}, h("a", { href: "../", title: "Back to website" }, h("img", { src: "icon.svg", alt: "", width: 36, height: 36 }), business.name),
+        server.demo && h("small", {}, "Saved on this device only")),
+      h("div.links", {}, pages.map((p) => h("a", { href: "#" + p[0], "aria-current": p === page ? "page" : null }, p[1])), h("a.back", { href: "../" }, "Back to website")),
       h("details.who", {}, h("summary", {}, user.name),
         h("div", {},
           user.admin && h("a", { href: state.me.admin_url, target: "_blank", rel: "noopener" }, "Staff and rights"),

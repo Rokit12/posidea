@@ -386,6 +386,7 @@ class AdminTests(Base):
         self.assertEqual((p.price, p.stock, p.moves.get().note), (1000, D("12.5"), "Opening stock"))
         page = self.client.get("/admin/")
         self.assertContains(page, "Add a product")
+        self.assertContains(page, "Back to website")
 
     def test_change_prices_in_the_list(self):
         self.sign_in("manager")
